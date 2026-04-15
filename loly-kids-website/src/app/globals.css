@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-loly-pink: #F5ADB8;
+  --color-loly-blue: #90D5FF;
+  --font-sans: var(--font-readex), Viaoda Libre, system-ui;
+}
