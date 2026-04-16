@@ -1,45 +1,33 @@
 "use client";
 
 import { useState } from "react";
-import LoginForm from "./components/LoginForm";
-import SignupForm from "./components/SignupForm"; // استيراد المكون الجديد
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 export default function Home() {
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [isSignupOpen, setIsSignupOpen] = useState(false);
-
+  // ملاحظة: يمكنكِ نقل الـ State الخاصة بالمودلز إلى هنا إذا أردتِ التحكم بها من الصفحة الرئيسية
+  // أو إبقاءها داخل الـ Navbar كما فعلنا سابقاً.
+  
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-loly-blue/10 space-y-4">
-      
-      <div className="flex gap-4">
-        {/* زر الدخول */}
-        <button 
-          onClick={() => setIsLoginOpen(true)}
-          className="bg-loly-pink text-white px-8 py-3 rounded-full font-bold shadow-xl hover:scale-105 transition-transform"
-        >
-          Sign In
-        </button>
+    <div className="min-h-screen flex flex-col bg-white">
+      {/* 1. القائمة العلوية */}
+      <Navbar />
 
-        {/* زر التسجيل */}
-        <button 
-          onClick={() => setIsSignupOpen(true)}
-          className="bg-white text-loly-blue border-2 border-loly-blue px-8 py-3 rounded-full font-bold shadow-xl hover:scale-105 transition-transform"
-        >
-          Sign Up
-        </button>
-      </div>
+      {/* 2. محتوى الصفحة الرئيسي */}
+      <main className="flex-grow">
+        {/* هنا تضعين الـ Hero Section ومنتجات Loly Kids لاحقاً */}
+        <section className="py-20 text-center bg-loly-light-bg/30">
+          <h1 className="text-4xl md:text-6xl font-bold text-loly-rose font-serif mb-4">
+            Welcome to Loly Kids
+          </h1>
+          <p className="text-gray-600 text-lg">
+            Discover the most adorable collections for your little ones.
+          </p>
+        </section>
+      </main>
 
-      {/* نوافذ الـ Popup */}
-      <LoginForm 
-        isOpen={isLoginOpen} 
-        onClose={() => setIsLoginOpen(false)} 
-      />
-
-      <SignupForm 
-        isOpen={isSignupOpen} 
-        onClose={() => setIsSignupOpen(false)} 
-      />
-
-    </main>
+    
+      <Footer />
+    </div>
   );
 }

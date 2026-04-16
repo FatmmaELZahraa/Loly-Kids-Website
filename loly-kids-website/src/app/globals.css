@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
 @theme {
+  /* الألوان التي طلبتِها */
   --color-loly-pink: #F5ADB8;
   --color-loly-blue: #90D5FF;
-  --font-sans: var(--font-readex), Viaoda Libre, system-ui;
+
+  /* درجات إضافية ضرورية للـ Navbar (للتباين والنصوص) */
+  --color-loly-rose: #D46A83;      /* للـ Icons والنصوص الهامة */
+  --color-loly-sky: #5BB7E5;       /* للـ Hover والتفاعلات */
+  --color-loly-light-bg: #FDFCF0;  /* لون كريمي ناعم جداً للخلفيات */
+
+  /* الخطوط */
+  --font-sans: var(--font-readex), "Viaoda Libre", system-ui;
 }
