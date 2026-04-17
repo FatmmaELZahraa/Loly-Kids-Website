@@ -75,6 +75,7 @@ import LolyLogo from './LolyLogo';
 import Link from 'next/dist/client/link';
 
 
+
 interface LoginFormProps {
   isOpen: boolean;
   onClose: () => void;
@@ -126,7 +127,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
               placeholder="••••••••"
             />
             <p className="mt-1 text-sm text-gray-600">
-              <a href="#" className="text-gray-800 hover:underline">Forget Password?</a>
+              <Link href="/forgetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
             </p>
           </div>
 
