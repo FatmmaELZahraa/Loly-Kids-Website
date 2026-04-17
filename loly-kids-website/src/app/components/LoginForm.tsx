@@ -111,7 +111,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
 
         <form className="space-y-4">
           <div className="text-left rounded-xl">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-semibold text-gray-600 mb-1 px-1">Email</label>
             <input 
               type="email" 
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-loly-blue outline-none transition-all"
