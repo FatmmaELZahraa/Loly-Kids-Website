@@ -18,7 +18,7 @@ export default function Home() {
   
       <main className="flex-1 bg-loly-light-bg/10 py-10">
      
-        {/* <Profile /> */}
+      
       </main>
 
     

@@ -4,6 +4,7 @@ import { Search, ChevronDown, Bell, Menu, X } from 'lucide-react';
 import { FaRegUser, FaShoppingBag } from 'react-icons/fa';
 import Link from "next/link";
 
+
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     
@@ -11,6 +12,7 @@ const Navbar = () => {
     <nav className="w-full shadow-sm font-sans relative z-50 bg-white">
       {/* 1. Top Bar - Hidden on very small screens to save vertical space */}
       <div className="bg-loly-pink text-loly-rose px-4 md:px-6 py-2 text-[10px] md:text-sm flex justify-between items-center">
+        
         <div className="flex gap-4 items-center">
           <span className="text font-serif italic">Loly Kids Store</span>
           <div className="h-3 w-[1px] bg-loly-rose/30 hidden sm:block"></div>
