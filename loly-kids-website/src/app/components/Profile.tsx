@@ -22,6 +22,7 @@ const Profile = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 md:p-10 font-sans text-left">
       <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
+    
         
         {/* 1. Sidebar */}
         <aside className="w-full md:w-1/3 bg-white rounded-3xl shadow-sm border border-loly-pink/20 overflow-hidden order-1 md:order-2 md:sticky md:top-24">

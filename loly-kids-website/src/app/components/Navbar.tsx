@@ -35,22 +35,23 @@ const Navbar = () => {
           </button>
 
           <div className="flex items-center gap-1 sm:gap-3">
-            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
+          
+
+            <Link href="/profile" className="text-loly-sky hover:scale-110 transition-transform p-1">
+               <FaRegUser className="w-4 h-4 md:w-6 md:h-6" />
+            </Link>
+
+            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1">
+              <FaShoppingBag className="w-4 h-4 md:w-6 md:h-6" />
+              <span className="absolute -top-1 -right-1 bg-loly-rose text-white text-[8px] md:text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
+                0
+              </span>
+            </button>
+              <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
               <Bell className="w-5 h-5 md:w-6 md:h-6" />
               <span className="absolute top-1 right-1 flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-loly-rose opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-loly-rose"></span>
-              </span>
-            </button>
-
-            <Link href="/profile" className="text-loly-sky hover:scale-110 transition-transform p-1">
-               <FaRegUser className="w-5 h-5 md:w-6 md:h-6" />
-            </Link>
-
-            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1">
-              <FaShoppingBag className="w-5 h-5 md:w-6 md:h-6" />
-              <span className="absolute -top-1 -right-1 bg-loly-rose text-white text-[8px] md:text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
-                0
               </span>
             </button>
           </div>
@@ -63,9 +64,10 @@ const Navbar = () => {
               <Search size={14} className="text-gray-400 group-hover:text-loly-sky" />
               <span className="text-gray-400 group-hover:text-loly-sky text-xs">Search...</span>
             </li>
-            <li className="hover:text-loly-rose transition-colors"><Link href="/">Home</Link></li>
             <li className="hover:text-loly-sky transition-colors"><Link href="/about">About</Link></li>
             <li className="hover:text-loly-rose transition-colors"><Link href="/contact">Contact Us</Link></li>
+            <li className="hover:text-loly-rose transition-colors"><Link href="/">Home</Link></li>
+
           </ul>
         </div>
 
