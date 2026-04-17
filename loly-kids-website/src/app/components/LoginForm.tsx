@@ -70,9 +70,10 @@
 
 "use client"; 
 
-import React from 'react';
+import React, { useState } from 'react';
 import LolyLogo from './LolyLogo';
 import Link from 'next/dist/client/link';
+import { Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 
 
@@ -83,6 +84,7 @@ interface LoginFormProps {
 }
 
 const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
+    const [showPassword, setShowPassword] = useState(false);
   // إذا لم يكن وضع "صفحة" وكان isOpen خطأ، لا تعرض شيئاً
   if (!isPage && !isOpen) return null; 
 
@@ -126,8 +128,9 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-loly-pink outline-none transition-all"
               placeholder="••••••••"
             />
+           
             <p className="mt-1 text-sm text-gray-600">
-              <Link href="/forgetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
+              <Link href="/resetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
             </p>
           </div>
 
@@ -138,7 +141,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
             Login
           </button>
         </form>
-     <Link href="/signup">
+     <Link href="/forgetpass">
         <button 
           className="w-full bg-loly-blue text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all mt-4"
         >
