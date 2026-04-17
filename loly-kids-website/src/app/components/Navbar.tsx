@@ -1,256 +1,168 @@
-// import React, { useState } from 'react';
-// import { ShoppingBag, User, Search, ChevronDown,Bell } from 'lucide-react'; 
-// import { FaRegUser, FaShoppingBag, FaSearch } from 'react-icons/fa';
-// import { FiUser } from 'react-icons/fi';
-// import SignupForm from './SignupForm';
-// import LoginForm from './LoginForm';
-// import Link from "next/link";
-
-// const Navbar = () => {
-//     const [isLoginOpen, setIsLoginOpen] = useState(false);
-//     const [isSignupOpen, setIsSignupOpen] = useState(false);
-//     const [isClothesOpen, setIsClothesOpen] = useState(false);
-    
-//   return (
-//     <nav className="w-full shadow-sm font-sans">
-//       {/* 1. Top Bar */}
-//       <div className="bg-loly-pink text-loly-rose px-6 py-2 text-xs md:text-sm flex justify-between items-center">
-//         <div className="flex gap-4 items-center">
-//           <span className=" text font-serif italic text-center">Loly Kids Store </span>
-//           <div className="h-3 w-1px bg-loly-rose/30"></div>
-//         </div>
-//          <div className="flex gap-4 items-center">
-//           <span className="cursor-pointer hover:font-bold font-serif italic">AR</span>
-//           <div className="h-3 w-1px bg-loly-rose/30"></div>
-//           <span className="cursor-pointer font-serif italic">Track Order</span>
-//         </div>
-//       </div>
-      
-
-
-//      {/* 2. Main Header */}
-// <div className="bg-white px-6 py-4 flex items-center justify-between relative gap-4">
-  
-//   {/* Left Side: Logo & Cart (Fixed Width) */}
-//   <div className="flex items-center gap-4 w-1/4 justify-start">
-//     {/* <img src="/logo.jpg" alt="Loly Kids" className="h-14 md:h-16 w-auto" /> */}
-//     <div className="flex items-center gap-2">
-
-// <Link href="/profile" className="text-loly-sky hover:scale-110 transition-transform p-1">
-//    <FaRegUser className="w-5 h-5" />
-// </Link>
-//        <button className="relative text-loly-sky hover:scale-110 transition-transform">
-//          <FaShoppingBag className="w-5 h-4" />
-//          <span className="absolute -top-1.5 -right-1.5 bg-loly-rose text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
-//            0
-//          </span>
-//        </button>
-//        <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
-//   {/* أيقونة الجرس */}
-//   <Bell className="w-5 h-5 group-hover:fill-loly-sky/10" />
-  
-//   <span className="absolute top-1 right-1.5 flex h-2 w-2">
-//     <span className=" absolute inline-flex h-full w-full rounded-full bg-loly-rose opacity-75"></span>
-//     <span className="relative inline-flex rounded-full h-2 w-2 bg-loly-rose"></span>
-//   </span>
-// </button>
-//     </div>
-//   </div>
-
-//   {/* Center: Search Bar (Absolute Centering on Desktop) */}
-//   <div className="flex-1 max-w-lg md:absolute md:left-1/2 md:-translate-x-1/2 w-full md:w-500px order-3 md:order-0">
-//     <div className="flex items-center bg-gray-50 border border-loly-blue/40 rounded-full px-4 py-1.5 focus-within:border-loly-blue transition-all shadow-sm">
-//       <input 
-//         type="text" 
-//         placeholder="Search..." 
-//         className="bg-transparent w-full outline-none text-sm text-gray-600 px-2"
-//       />
-//       <Search className="text-gray-400 w-4 h-4 cursor-pointer hover:text-loly-sky" />
-//     </div>
-//   </div>
-
-//   {/* Right Side: Auth Buttons (Fixed Width) */}
-//   <div className="flex items-center gap-2 w-1/4 justify-end order-2 md:order-0">
-//   <Link href="/login">
-//     <button 
-//       className="bg-loly-pink text-white px-3 py-1 rounded-full text-xs font-bold shadow-md hover:bg-loly-rose transition-all"
-//     >
-//       Sign In
-//     </button>
-//     </Link>
-//     <button 
-//       onClick={() => setIsLoginOpen(true)}
-//       className="bg-loly-pink text-white px-3 py-1 rounded-full text-xs font-bold shadow-md hover:bg-loly-rose transition-all"
-//     >
-//       Sign In
-//     </button>
-
-//     <button 
-//       onClick={() => setIsSignupOpen(true)}
-//       className="bg-white text-loly-blue border border-loly-blue px-3 py-1 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all"
-//     >
-//       Sign Up
-//     </button>
-//   </div>
-
-// </div>
-
-//       {/* 3. Categories Navigation */}
-   
-// <div className="bg-white border-y border-gray-50 hidden md:block">
-//   <ul className="flex justify-center gap-10 py-3 text-gray-600 font-medium text-sm">
-    
-//     {/* Clothes Item with Dropdown */}
-//     <li className="relative group">
-//       <button 
-//         onClick={() => setIsClothesOpen(!isClothesOpen)}
-//         className="flex items-center gap-1 cursor-pointer hover:text-loly-rose transition-colors outline-none"
-//       >
-//         Clothes 
-//         <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isClothesOpen ? 'rotate-180' : ''}`} />
-//       </button>
-
-//       {/* Dropdown Menu */}
-//       {isClothesOpen && (
-//         <ul className="absolute top-full left-0 mt-3 w-40 bg-white border border-gray-100 shadow-lg rounded-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
-//           <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors">
-//             Boys
-//           </li>
-//           <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors border-t border-gray-50">
-//             Girls
-//           </li>
-//           <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors border-t border-gray-100">
-//             Unisex
-//           </li>
-//         </ul>
-//       )}
-//     </li>
-
-//     <li className="flex items-center gap-1 cursor-pointer hover:text-loly-sky transition-colors">
-//       Shoes 
-//     </li>
-//     <li className="cursor-pointer hover:text-loly-rose transition-colors">Baby Bags</li>
-//     <li className="cursor-pointer hover:text-loly-sky transition-colors">Toys</li>
-//     <li className="cursor-pointer hover:text-loly-rose transition-colors">Baby Beds</li>
-//     <li className="cursor-pointer hover:text-loly-sky transition-colors">Baby Accessories</li>
-//   </ul>
-// </div>
-//     </nav>
-//   );
-// };
-
-// export default Navbar;
-
 "use client";
 import React, { useState } from 'react';
-import { Search, ChevronDown, Bell } from 'lucide-react'; 
+import { Search, ChevronDown, Bell, Menu, X } from 'lucide-react'; 
 import { FaRegUser, FaShoppingBag } from 'react-icons/fa';
 import Link from "next/link";
 
 const Navbar = () => {
-  const [isClothesOpen, setIsClothesOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     
   return (
-    <nav className="w-full shadow-sm font-sans relative z-50">
-      {/* 1. Top Bar */}
-      <div className="bg-loly-pink text-loly-rose px-6 py-2 text-xs md:text-sm flex justify-between items-center">
+    <nav className="w-full shadow-sm font-sans relative z-50 bg-white">
+      {/* 1. Top Bar - Hidden on very small screens to save vertical space */}
+      <div className="bg-loly-pink text-loly-rose px-4 md:px-6 py-2 text-[10px] md:text-sm flex justify-between items-center">
         <div className="flex gap-4 items-center">
-          <span className="text font-serif italic text-center">Loly Kids Store </span>
-          <div className="h-3 w-[1px] bg-loly-rose/30"></div>
+          <span className="text font-serif italic">Loly Kids Store</span>
+          <div className="h-3 w-[1px] bg-loly-rose/30 hidden sm:block"></div>
         </div>
         <div className="flex gap-4 items-center">
-          <span className="cursor-pointer hover:font-bold font-serif italic">AR</span>
+          <span className="cursor-pointer hover:font-bold font-serif italic transition-all">AR</span>
           <div className="h-3 w-[1px] bg-loly-rose/30"></div>
-          <span className="cursor-pointer font-serif italic">Track Order</span>
+          <span className="cursor-pointer font-serif italic hover:text-white transition-colors">Track Order</span>
         </div>
       </div>
 
-      {/* 2. Main Header */}
-      <div className="bg-white px-6 py-4 flex items-center justify-between relative gap-4">
+      {/* 2. Main Header: Responsive Layout */}
+      <div className="px-4 md:px-6 py-4 flex items-center justify-between gap-4">
         
-        {/* Left Side: Icons */}
-        <div className="flex items-center gap-4 w-1/4 justify-start">
-          <div className="flex items-center gap-2">
+        {/* LEFT: Icons & Mobile Menu Button */}
+        <div className="flex items-center gap-2 sm:gap-4 md:min-w-[120px]">
+          <button 
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="md:hidden p-2 text-loly-sky hover:bg-gray-50 rounded-full transition-colors"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+
+          <div className="flex items-center gap-1 sm:gap-3">
+            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
+              <Bell className="w-5 h-5 md:w-6 md:h-6" />
+              <span className="absolute top-1 right-1 flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-loly-rose opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-loly-rose"></span>
+              </span>
+            </button>
+
             <Link href="/profile" className="text-loly-sky hover:scale-110 transition-transform p-1">
-               <FaRegUser className="w-5 h-5" />
+               <FaRegUser className="w-5 h-5 md:w-6 md:h-6" />
             </Link>
-            
-            <button className="relative text-loly-sky hover:scale-110 transition-transform">
-              <FaShoppingBag className="w-5 h-4" />
-              <span className="absolute -top-1.5 -right-1.5 bg-loly-rose text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
+
+            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1">
+              <FaShoppingBag className="w-5 h-5 md:w-6 md:h-6" />
+              <span className="absolute -top-1 -right-1 bg-loly-rose text-white text-[8px] md:text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
                 0
               </span>
             </button>
-
-          
-            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
-              <Bell className="w-5 h-5 group-hover:fill-loly-sky/10" />
-              
-              <span className="absolute top-1 right-1.5 flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-loly-rose opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-loly-rose"></span>
-              </span>
-            </button>
           </div>
         </div>
 
-        {/* Center: Search Bar */}
-        <div className="flex-1 max-w-lg md:absolute md:left-1/2 md:-translate-x-1/2 w-full order-3 md:order-0">
-          <div className="flex items-center bg-gray-50 border border-loly-blue/40 rounded-full px-4 py-1.5 focus-within:border-loly-blue transition-all shadow-sm">
-            <input 
-              type="text" 
-              placeholder="Search..." 
-              className="bg-transparent w-full outline-none text-sm text-gray-600 px-2"
-            />
-            <Search className="text-gray-400 w-4 h-4 cursor-pointer hover:text-loly-sky" />
-          </div>
+        {/* CENTER: Main Links (Hidden on Mobile/Tablet) */}
+        <div className="hidden md:flex items-center flex-1 justify-center">
+          <ul className="flex items-center gap-4 lg:gap-8 text-gray-600 font-medium text-sm">
+            <li className="flex items-center gap-2 bg-gray-50 border border-gray-100 px-3 lg:px-4 py-1.5 rounded-full hover:border-loly-sky transition-all cursor-pointer group">
+              <Search size={14} className="text-gray-400 group-hover:text-loly-sky" />
+              <span className="text-gray-400 group-hover:text-loly-sky text-xs">Search...</span>
+            </li>
+            <li className="hover:text-loly-rose transition-colors"><Link href="/">Home</Link></li>
+            <li className="hover:text-loly-sky transition-colors"><Link href="/about">About</Link></li>
+            <li className="hover:text-loly-rose transition-colors"><Link href="/contact">Contact Us</Link></li>
+          </ul>
         </div>
 
-        {/* Right Side: Auth Links (تحديث الروابط هنا) */}
-        <div className="flex items-center gap-2 w-1/4 justify-end order-2 md:order-0">
-          <Link href="/login">
-            <button className="bg-loly-pink text-white px-4 py-1.5 rounded-full text-xs font-bold shadow-md hover:bg-loly-rose transition-all">
+        {/* RIGHT: Auth Buttons (Sign up hidden on mobile) */}
+        <div className="flex items-center gap-2 sm:gap-3 md:min-w-150px justify-end">
+          <Link href="/login" className="hidden lg:block">
+            <button className="bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all">
               Sign In
             </button>
           </Link>
-
-          <Link href="/signup">
-            <button className="bg-white text-loly-blue border border-loly-blue px-4 py-1.5 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all">
+          <Link href="/signup" className="hidden lg:block">
+            <button className="bg-white text-loly-blue border border-loly-blue px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all">
               Sign Up
             </button>
           </Link>
         </div>
-
       </div>
 
-      {/* 3. Categories Navigation */}
-      <div className="bg-white border-y border-gray-50 hidden md:block">
-        <ul className="flex justify-center gap-10 py-3 text-gray-600 font-medium text-sm">
-          <li className="relative group">
-            <button 
-              onClick={() => setIsClothesOpen(!isClothesOpen)}
-              className="flex items-center gap-1 cursor-pointer hover:text-loly-rose transition-colors outline-none"
-            >
-              Clothes 
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isClothesOpen ? 'rotate-180' : ''}`} />
-            </button>
+      {/* 3. Mobile Search (Visible only on small screens below desktop) */}
+      <div className="md:hidden px-4 pb-4">
+         <div className="flex items-center bg-gray-50 border border-gray-100 px-4 py-2 rounded-full">
+            <Search size={16} className="text-gray-400" />
+            <input type="text" placeholder="Search products..." className="bg-transparent w-full outline-none text-sm px-2 text-left" />
+         </div>
+      </div>
 
-            {isClothesOpen && (
-              <ul className="absolute top-full left-0 mt-3 w-40 bg-white border border-gray-100 shadow-lg rounded-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
-                <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors">Boys</li>
-                <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors border-t border-gray-50">Girls</li>
-                <li className="px-4 py-2 hover:bg-loly-pink/10 hover:text-loly-rose cursor-pointer transition-colors border-t border-gray-100">Unisex</li>
+      {/* 4. Sub-Navigation (Categories) - Hidden on mobile */}
+      <div className="bg-white border-t border-gray-50 hidden md:block">
+        <div className="max-w-7xl mx-auto overflow-x-auto no-scrollbar">
+          <ul className="flex justify-center gap-8 py-3 text-gray-500 font-medium text-[13px] whitespace-nowrap px-4">
+            <li className="hover:text-loly-rose cursor-pointer flex items-center gap-1 transition-colors">
+               Clothes <ChevronDown size={14} />
+            </li>
+            <li className="hover:text-loly-sky cursor-pointer transition-colors">Shoes</li>
+            <li className="hover:text-loly-rose cursor-pointer transition-colors">Baby Bags</li>
+            <li className="hover:text-loly-sky cursor-pointer transition-colors">Toys</li>
+            <li className="hover:text-loly-rose cursor-pointer transition-colors">Accessories</li>
+          </ul>
+        </div>
+      </div>
+
+     {/* 5. Mobile Side Drawer */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-[100] md:hidden shadow-2xl">
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setIsMobileMenuOpen(false)}></div>
+          
+          <div className="absolute top-0 left-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
+            <div className="p-5 flex justify-between items-center border-b">
+              <span className="font-serif italic font-bold text-loly-rose text-lg">Loly Kids Menu</span>
+              <button onClick={() => setIsMobileMenuOpen(false)} className="hover:rotate-90 transition-transform duration-300">
+                <X className="w-6 h-6 text-gray-400" />
+              </button>
+            </div>
+
+            <div className="p-5 flex-1 overflow-y-auto">
+              {/* --- أزرار الدخول الجديدة داخل المنيو --- */}
+              <div className="flex flex-col gap-3 mb-8">
+                <Link 
+                  href="/login" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full bg-loly-pink text-white text-center py-3 rounded-xl font-bold shadow-md active:scale-95 transition-all"
+                >
+                  Sign In
+                </Link>
+                <Link 
+                  href="/signup" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full bg-white text-loly-blue border-2 border-loly-blue text-center py-3 rounded-xl font-bold active:scale-95 transition-all"
+                >
+                  Sign Up
+                </Link>
+              </div>
+
+              <ul className="space-y-5 text-gray-700 font-semibold text-left">
+                <li><Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">Home</Link></li>
+                <li><Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">About Us</Link></li>
+                <li><Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">Contact Us</Link></li>
+                
+                <li className="pt-4 ">
+                   <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4">Shop Categories</p>
+                   <ul className="space-y-4 text-gray-600 font-medium">
+                      <li className="flex justify-between items-left cursor-pointer"><ChevronDown size={16}/>Clothes </li>
+                      <li className="cursor-pointer">Shoes</li>
+                      <li className="cursor-pointer">Baby Bags</li>
+                      <li className="cursor-pointer">Toys</li>
+                   </ul>
+                </li>
               </ul>
-            )}
-          </li>
+            </div>
 
-          <li className="cursor-pointer hover:text-loly-sky transition-colors">Shoes</li>
-          <li className="cursor-pointer hover:text-loly-rose transition-colors">Baby Bags</li>
-          <li className="cursor-pointer hover:text-loly-sky transition-colors">Toys</li>
-          <li className="cursor-pointer hover:text-loly-rose transition-colors">Baby Beds</li>
-          <li className="cursor-pointer hover:text-loly-sky transition-colors">Baby Accessories</li>
-        </ul>
-      </div>
+            <div className="p-5  bg-gray-50 text-center">
+               <p className="text-[10px] text-gray-400 italic">Loly Kids Store - Made with Love 2026</p>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

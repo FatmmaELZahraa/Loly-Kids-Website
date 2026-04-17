@@ -140,6 +140,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
           >
             Login
           </button>
+       
         </form>
      <Link href="/forgetpass">
         <button 
