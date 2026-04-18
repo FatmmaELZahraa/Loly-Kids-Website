@@ -113,13 +113,13 @@ const Navbar = () => {
 
      {/* 5. Mobile Side Drawer */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] md:hidden shadow-2xl">
+        <div className="fixed inset-0 z-100 md:hidden shadow-2xl">
           {/* Backdrop */}
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setIsMobileMenuOpen(false)}></div>
           
-          <div className="absolute top-0 left-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
+          <div className="absolute top-0 left-0 w-280px h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
             <div className="p-5 flex justify-between items-center border-b">
-              <span className="font-serif italic font-bold text-loly-rose text-lg">Loly Kids Menu</span>
+              <span className="font-serif italic font-bold text-loly-rose text-lg dir=ltr">Loly Kids Menu</span>
               <button onClick={() => setIsMobileMenuOpen(false)} className="hover:rotate-90 transition-transform duration-300">
                 <X className="w-6 h-6 text-gray-400" />
               </button>
@@ -145,17 +145,17 @@ const Navbar = () => {
               </div>
 
               <ul className="space-y-5 text-gray-700 font-semibold text-left">
-                <li><Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">Home</Link></li>
-                <li><Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">About Us</Link></li>
-                <li><Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block">Contact Us</Link></li>
-                
+                <li><Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block font-serif  bold">Home</Link></li>
+                <li><Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block font-serif  bold">About Us</Link></li>
+                <li><Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-loly-pink block font-serif  bold">Contact Us</Link></li>
+
                 <li className="pt-4 ">
-                   <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4">Shop Categories</p>
+                   <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4 font-serif  bold">Shop Categories</p>
                    <ul className="space-y-4 text-gray-600 font-medium">
-                      <li className="flex justify-between items-left cursor-pointer"><ChevronDown size={16}/>Clothes </li>
-                      <li className="cursor-pointer">Shoes</li>
-                      <li className="cursor-pointer">Baby Bags</li>
-                      <li className="cursor-pointer">Toys</li>
+                      <li className="flex justify-between items-left cursor-pointer font-serif  bold"><ChevronDown size={16}/>Clothes </li>
+                      <li className="cursor-pointer font-serif  bold">Shoes</li>
+                      <li className="cursor-pointer font-serif  bold">Baby Bags</li>
+                      <li className="cursor-pointer font-serif  bold">Toys</li>
                    </ul>
                 </li>
               </ul>
