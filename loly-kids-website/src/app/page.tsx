@@ -1,4 +1,5 @@
 "use client";
+import Image from 'next/image';
 
 import { useState } from "react";
 import Navbar from "./components/Navbar";
@@ -44,10 +45,12 @@ export default function Home() {
 
             <div className="flex-1 relative animate-in fade-in zoom-in duration-1000 order-1 md:order-2">
               
-<img 
+<Image
   src="/kids-holding-donation-box.jpg" 
   alt="Hero" 
-  className="w-4/5 md:w-full h-auto max-w-md md:max-w-xl mx-auto relative z-10 drop-shadow-2xl rounded-full border-4 border-[#87CEEB] object-cover aspect-square" 
+  className="w-4/5 md:w-full h-auto max-w-md md:max-w-xl mx-auto relative z-10 drop-shadow-2xl rounded-full border-4 border-[#87CEEB] object-cover aspect-square " 
+  width={400}
+                        height={500}
 />             
             </div>
           </div>
@@ -70,7 +73,13 @@ export default function Home() {
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
                   <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <img src="/full-shot-kids-posing-together.jpg" alt="product" className="w-full h-full  object-cover group-hover:scale-110 transition-transform duration-500" />
+                     <Image
+                        src="/full-shot-kids-posing-together.jpg"
+                        alt="product"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        width={400}
+                        height={500}
+                     />
                      <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-white px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] font-bold shadow-sm uppercase tracking-tight">NEW</div>
                   </div>
                   <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic bold">Summer Cotton Set</h3>
@@ -98,7 +107,13 @@ export default function Home() {
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
                   <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <img src="/cute-plush-toys-arrangement.jpg" alt="product" className="w-full h-full  object-cover group-hover:scale-110 transition-transform duration-500" />
+                     <Image
+                        src="/cute-plush-toys-arrangement.jpg"
+                        alt="product"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        width={400}
+                        height={500}
+                     />
                   </div>
                   <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic">Dobby Bears</h3>
                   <p className="text-loly-rose font-bold text-xs md:text-sm">450 EGP</p>
@@ -125,7 +140,13 @@ export default function Home() {
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
                   <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <img src="/preparing-baby-essentials.jpg" alt="product" className="w-full h-full  object-cover group-hover:scale-110 transition-transform duration-500" />
+                     <Image
+                        src="/preparing-baby-essentials.jpg"
+                        alt="product"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        width={400}
+                        height={500}
+                     />
                   </div>
                   <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic">Dobby Bears</h3>
                   <p className="text-loly-rose font-bold text-xs md:text-sm">450 EGP</p>
@@ -141,7 +162,7 @@ export default function Home() {
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="bg-white p-4 md:p-6 rounded-3xl md:rounded-[3rem] shadow-sm hover:shadow-xl transition-all flex items-center gap-4 md:gap-6 group border border-gray-50">
                      <div className="w-16 h-16 md:w-24 md:h-24 bg-loly-pink/10 rounded-2xl md:rounded-3xl shrink-0 overflow-hidden">
-                        <img src="/up.jpg" alt="seller" className="w-full h-full object-cover" />
+                        <Image src="/up.jpg" alt="seller" className="w-full h-full object-cover" width={100} height={100} />
                      </div>
                      <div className="flex-1">
                         <div className="flex text-yellow-400 gap-0.5 mb-1 text-[8px] md:text-[10px]"><FaStar/><FaStar/><FaStar/><FaStar/></div>
