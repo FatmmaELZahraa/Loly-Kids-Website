@@ -17,10 +17,10 @@ export default function AboutPage() {
         <section className="relative bg-loly-pink/10 py-16 md:py-24 px-4 overflow-hidden">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
             <div className="flex-1 text-left animate-in fade-in slide-in-from-left-8 duration-1000">
-              <h1 className="text-4xl md:text-6xl font-bold text-gray-800 font-serif mb-6 italic leading-tight">
+              <h1 className="text-4xl md:text-6xl font-bold text-loly-sky font-serif mb-6 italic leading-tight">
                 Made with Love <br /> for Little Wonders
               </h1>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-xl font-serif italic">
+              <p className="text-loly-rose text-lg leading-relaxed mb-8 max-w-xl font-serif italic">
                 At Loly Kids, we believe every child deserves to feel comfortable and look adorable. 
                 Our journey started with a simple dream: to provide moms in Egypt with high-quality, 
                 stylish, and soft clothing that tells a story of care and joy.
