@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-// استيراد أيقونات Font Awesome من مكتبة react-icons
+import Image from 'next/image';
 import { FaHeart, FaStar, FaShieldAlt, FaMagic } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -30,10 +30,12 @@ export default function AboutPage() {
             <div className="flex-1 animate-in fade-in zoom-in duration-1000">
               <div className="relative">
                 <div className="absolute -inset-4 bg-loly-rose/20 rounded-full blur-3xl animate-pulse"></div>
-                <img 
+                <Image
                   src="/girl.jpg" 
                   alt="Happy Kids" 
                   className="relative h-80 rounded-3xl shadow-2xl w-full max-w-md mx-auto transform rotate-2 hover:rotate-0 transition-transform duration-500 object-contain bg-white/50 p-4"
+                  width={400}
+                  height={500}
                 />
               </div>
             </div>
@@ -90,8 +92,8 @@ export default function AboutPage() {
             
             <div className="flex-1">
               <div className="grid grid-cols-2 gap-4">
-                <img src="/images.jpg" className="rounded-2xl h-64 w-full object-contain bg-white shadow-lg mt-8 p-4" alt="Loly Store" />
-                <img src="/play.jpg" className="rounded-2xl h-64 w-full object-contain bg-white shadow-lg p-4" alt="Loly Toys" />
+                <Image src="/images.jpg" className="rounded-2xl h-64 w-full object-contain bg-white shadow-lg mt-8 p-4" alt="Loly Store" width={400} height={500} />
+                <Image src="/play.jpg" className="rounded-2xl h-64 w-full object-contain bg-white shadow-lg p-4" alt="Loly Toys" width={400} height={500} />
               </div>
             </div>
           </div>
