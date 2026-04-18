@@ -188,7 +188,8 @@ export default function Home() {
                 {[
                   {q: "How can I track my order?", a: "Track your order through the 'Track Order' link in the top bar."},
                   {q: "What is your return policy?", a: "We offer a 14-day return and exchange policy."},
-                  {q: "Do you deliver all over Egypt?", a: "Yes, we deliver to all governorates within 3-5 days."}
+                  {q: "Do you deliver all over Egypt?", a: "Yes, we deliver to all governorates within 3-5 days."},
+                                    {q: "Do you deliver all over Egypt?", a: "Yes, we deliver to all governorates within 3-5 days."}
                 ].map((faq, idx) => (
                   <div key={idx} className="bg-white rounded-xl md:rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
                     <button 
