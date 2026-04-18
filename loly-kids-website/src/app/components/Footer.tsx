@@ -8,32 +8,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 text-white">
                 {/* 3. Contact Info Column */}
                 
- <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-  <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">
-    Contact Us
-  </h4>
-  <ul className="space-y-4 text-sm text-white/90">
-    {/* الموقع: الأيقونة تسبق النص */}
-    <li className="flex items-start gap-3 group justify-start">
-      <span>Cairo, Egypt - Al Obour City</span>
-            <IoLocationOutline size={20} className="text-white shrink-0 group-hover:scale-110 transition-transform" />
 
-    </li>
-
-    <li className="flex items-center gap-3 group justify-start">
-      <span>+20 123 456 789</span>
-            <IoCallOutline size={20} className="text-white shrink-0 group-hover:scale-110 transition-transform" />
-
-    </li>
-
-    {/* الإيميل: الأيقونة تسبق النص */}
-    <li className="flex items-center gap-3 group justify-start">
-      <span>hello@lolykids.com</span>
-            <IoMailOutline size={20} className="text-white shrink-0 group-hover:scale-110 transition-transform" />
-
-    </li>
-  </ul>
-</div>
         {/* 1. Shopping Column */}
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
           <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">Shopping</h4>
@@ -56,7 +31,21 @@ const Footer = () => {
 
         {/* 3. Contact Info Column */}
 
+ {/* <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">
+    Contact Us
+  </h4>
+ 
+</div> */}
 
+  <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">Contact Us</h4>
+          <ul className="space-y-3 text-sm text-white/90">
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all"><span>Cairo, Egypt - Al Obour City</span></a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all ">  <span> 123 456 10 +20</span></a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all"><span>hello@lolykids.com</span></a></li>
+          </ul>
+        </div>
         {/* 4. About & Social Media */}
         <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-1000">
           <h4 className="text-white font-bold text-xl font-serif italic text-center">Loly Kids</h4>

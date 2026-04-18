@@ -130,7 +130,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
             />
            
             <p className="mt-1 text-sm text-gray-600">
-              <Link href="/resetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
+              <Link href="/forgetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
             </p>
           </div>
 
@@ -140,9 +140,10 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
           >
             Login
           </button>
+         
        
         </form>
-     <Link href="/forgetpass">
+     <Link href="/signup">
         <button 
           className="w-full bg-loly-blue text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all mt-4"
         >
