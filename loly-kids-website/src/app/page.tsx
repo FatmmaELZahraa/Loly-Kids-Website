@@ -1,5 +1,6 @@
 "use client";
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { useState } from "react";
 import Navbar from "./components/Navbar";
@@ -60,7 +61,7 @@ export default function Home() {
         <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-left">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
              <div>
-                <p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">Fresh Collection</p>
+                <p className="text-loly-sky font-bold uppercase tracking-widest text-10px md:text-xs mb-1 md:mb-2">Fresh Collection</p>
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">New Arrivals</h2>
              </div>
              <div className="flex gap-2">
@@ -72,7 +73,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
+                  <div className="bg-gray-50 rounded-2xl md:rounded-40px aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
                      <Image
                         src="/full-shot-kids-posing-together.jpg"
                         alt="product"
@@ -96,17 +97,19 @@ export default function Home() {
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">Trendy Variatey</h2>
              </div>
           <div className="flex gap-2">
+            <Link href="/clothes">
   <button className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">
     Discover All
     <FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
   </button>
+</Link>
 </div>
           </div>
           {/* Responsive Grid: 2 cols on mobile, 4 on desktop */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
+                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
                      <Image
                         src="/cute-plush-toys-arrangement.jpg"
                         alt="product"
@@ -139,7 +142,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
              {[1, 2, 3, 4].map((i) => (
                <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-[4/5] mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
+                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
                      <Image
                         src="/preparing-baby-essentials.jpg"
                         alt="product"

@@ -4,6 +4,8 @@
   /* الألوان التي طلبتِها */
   --color-loly-pink: #F5ADB8;
   --color-loly-blue: #90D5FF;
+  --color-loly-green: #9EB8A0;
+  --color-loly-dark: #0D3311;
 
   /* درجات إضافية ضرورية للـ Navbar (للتباين والنصوص) */
   --color-loly-rose: #D46A83;      /* للـ Icons والنصوص الهامة */
