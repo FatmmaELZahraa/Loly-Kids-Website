@@ -209,7 +209,7 @@ export default function Home() {
         {/* 5. Q&A Section */}
         <section className="py-16 md:py-24  px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-left">
-             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 font-serif mb-8 md:mb-10 italic text-center">Frequently Asked Questions</h2>
+             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 font-serif mb-8 md:mb-10 italic text-center ">Frequently Asked Questions</h2>
              <div className="space-y-3 md:space-y-4">
                 {[
                   {q: "How can I track my order?", a: "Track your order through the 'Track Order' link in the top bar."},
@@ -222,7 +222,7 @@ export default function Home() {
                       onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                       className="w-full p-4 md:p-6 flex justify-between items-center hover:bg-gray-50 transition-colors text-left"
                     >
-                      <span className="font-bold text-gray-700 text-xs md:text-sm">{faq.q}</span>
+                      <span className="font-bold text-gray-700 text-xs md:text-sm font-serif">{faq.q}</span>
                       {openFaq === idx ? <FaMinus className="text-loly-rose" size={12} /> : <FaPlus className="text-gray-400" size={12} />}
                     </button>
                     {openFaq === idx && (
