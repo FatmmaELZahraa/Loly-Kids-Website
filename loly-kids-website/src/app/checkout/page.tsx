@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import Link from 'next/link';
 import { 
   FaTruck, 
   FaMoneyBillWave, 
@@ -119,10 +120,12 @@ export default function CheckoutPage() {
                 <span className="font-bold text-gray-400 text-xs uppercase tracking-widest font-serif">Total Due</span>
                 <span className="text-2xl font-bold text-gray-800 font-serif">1,250 EGP</span>
               </div>
+              <Link href="/confirmorder">
               <button className="w-full bg-gray-900 text-white py-4 md:py-5 rounded-2xl font-bold text-base md:text-lg shadow-xl hover:bg-loly-sky transition-all flex items-center justify-center gap-3 active:scale-95 group">
                 Place My Order 
                 <FaCheckCircle className="group-hover:scale-110 transition-transform" />
               </button>
+              </Link>
             </div>
           </section>
 

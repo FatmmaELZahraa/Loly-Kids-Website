@@ -104,7 +104,7 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto overflow-x-auto no-scrollbar">
           <ul className="flex justify-center gap-8 py-3 text-gray-500 font-medium text-[13px] whitespace-nowrap px-4">
             <li className="hover:text-loly-rose cursor-pointer flex items-center gap-1 transition-colors font-serif  bold">
-               Clothes <ChevronDown size={14} />
+               Clothes 
             </li>
             <li className="hover:text-loly-sky cursor-pointer transition-colors font-serif  bold">Shoes</li>
             <li className="hover:text-loly-rose cursor-pointer transition-colors font-serif  bold">Baby Bags</li>
@@ -155,7 +155,7 @@ const Navbar = () => {
                 <li className="pt-4 ">
                    <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4 font-serif  bold">Shop Categories</p>
                    <ul className="space-y-4 text-gray-600 font-medium">
-                      <li className="flex justify-between items-left cursor-pointer font-serif  bold"><ChevronDown size={16}/>Clothes </li>
+                      <li className="cursor-pointer font-serif  bold "> Clothes </li>
                       <li className="cursor-pointer font-serif  bold">Shoes</li>
                       <li className="cursor-pointer font-serif  bold">Baby Bags</li>
                       <li className="cursor-pointer font-serif  bold">Toys</li>

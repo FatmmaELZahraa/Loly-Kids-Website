@@ -11,43 +11,36 @@ const Footer = () => {
 
         {/* 1. Shopping Column */}
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">Shopping</h4>
-          <ul className="space-y-3 text-sm text-white/90">
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">Clothes Collection</a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">New Arrivals</a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">Best Sellers</a></li>
+          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block font-serif">Shopping</h4>
+          <ul className="space-y-1 text-sm text-white/90">
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">Clothes Collection</a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">New Arrivals</a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">Best Sellers</a></li>
           </ul>
         </div>
 
         {/* 2. Customer Care Column */}
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">Customer Care</h4>
-          <ul className="space-y-3 text-sm text-white/90">
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">Track Order</a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">Shipping Policy</a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all">Returns & Exchange</a></li>
+          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block font-serif">Customer Care</h4>
+          <ul className="space-y-1 text-sm text-white/90">
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">Track Order</a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">Shipping Policy</a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif">Returns & Exchange</a></li>
           </ul>
         </div>
 
-        {/* 3. Contact Info Column */}
-
- {/* <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-  <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">
-    Contact Us
-  </h4>
  
-</div> */}
 
   <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block">Contact Us</h4>
-          <ul className="space-y-3 text-sm text-white/90">
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all"><span>Cairo, Egypt - Al Obour City</span></a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all ">  <span> 123 456 10 +20</span></a></li>
-            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all"><span>hello@lolykids.com</span></a></li>
+          <h4 className="font-bold mb-5 text-white text-lg border-b border-white/10 pb-2 inline-block font-serif">Contact Us</h4>
+          <ul className="space-y-1 text-sm text-white/90">
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif"><span>Cairo, Egypt - Al Obour City</span></a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif ">  <span> 123 456 10 +20</span></a></li>
+            <li><a href="#" className="hover:text-loly-rose hover:translate-x-1 inline-block transition-all font-serif"><span>hello@lolykids.com</span></a></li>
           </ul>
         </div>
         {/* 4. About & Social Media */}
-        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <div className="space-y-1 animate-in fade-in slide-in-from-bottom-4 duration-1000">
           <h4 className="text-white font-bold text-xl font-serif italic text-center">Loly Kids</h4>
           <p className="text-white/90 text-sm leading-relaxed text-left max-w-xs">
             Your destination for the most adorable and comfortable clothes for your little ones. Discover Trends, Fashion, Style & Toys.
@@ -69,7 +62,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10 py-6 px-6">
+      <div className="border-t border-white/10 py-3 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/70 text-xs italic text-center md:text-left">
             © 2026 Loly Kids Store. Designed with love for little wonders.

@@ -5,19 +5,17 @@ import Link from 'next/link';
 import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { FaStar, FaArrowRight, FaPlus, FaMinus, FaChevronLeft, FaChevronRight, FaQuoteLeft } from 'react-icons/fa';
+import { FaStar, FaArrowRight, FaPlus, FaMinus, FaChevronLeft, FaChevronRight, FaQuoteLeft,FaShoppingCart } from 'react-icons/fa';
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
     <div >
-          <Navbar />
-  <div className="min-h-screen flex flex-col bg-white overflow-x-hidden" dir="ltr">
-  
 
+  <Navbar />
+  <div className="min-h-screen flex flex-col bg-white overflow-x-hidden" dir="ltr">
       <main className="flex-1">
-        
         {/* 1. Hero Section */}
         <section className="relative bg-loly-pink/10 py-12 md:py-24 px-4 md:px-6 overflow-hidden">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
@@ -176,9 +174,9 @@ export default function Home() {
                         <h4 className="font-bold text-gray-800 text-xs md:text-sm line-clamp-1 font-serif">Elegant Party Dress</h4>
                         <p className="text-loly-sky font-bold text-sm font-serif">890 EGP</p>
                      </div>
-                     <button className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-loly-rose transition-colors shrink-0">
-                        <FaPlus size={10}/>
-                     </button>
+                      <button className="bg-gray-900 text-white p-4 rounded-2xl hover:bg-loly-rose transition-all shadow-lg shadow-gray-200 active:scale-90">
+                                            <FaShoppingCart />
+                                          </button>
                   </div>
                 ))}
              </div>
