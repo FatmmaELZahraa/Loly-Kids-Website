@@ -45,7 +45,7 @@ export default function CartPage() {
 
   return (
 <>   
-<Navbar />
+     <Navbar />
     <div className="min-h-screen flex flex-col bg-white" dir="ltr">
    
 
@@ -131,11 +131,12 @@ export default function CartPage() {
                   <span className="text-2xl font-bold text-white font-serif">{subtotal + shipping} EGP</span>
                 </div>
               </div>
-
+<Link href='/checkout'>
               <button className="w-full bg-loly-sky text-white py-5 rounded-2xl font-bold text-lg shadow-lg hover:bg-loly-rose transition-all active:scale-95 flex items-center justify-center gap-3 group">
                 Check Out Now
              
               </button>
+              </Link>
 
            
             </div>
