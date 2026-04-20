@@ -37,9 +37,11 @@ export default function Home() {
                 Discover a magical world of soft fabrics and trendy designs made specifically for your little wonders.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                <Link href="/clothes">
                 <button className="w-full sm:w-auto bg-loly-rose text-white px-8 py-3.5 rounded-full font-bold shadow-lg hover:bg-loly-pink transition-all flex items-center justify-center gap-2 group text-sm md:text-base">
                   Shop Now <FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
                 </button>
+                </Link>
                 {/* <button className="w-full sm:w-auto text-gray-600 font-bold hover:underline text-sm md:text-base">View All Products</button> */}
               </div>
             </div>
@@ -83,8 +85,8 @@ export default function Home() {
                      />
                      <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-white px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] font-bold shadow-sm uppercase tracking-tight">NEW</div>
                   </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic bold">Summer Cotton Set</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm">450 EGP</p>
+                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 font-serif">Summer Cotton Set</h3>
+                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
                </div>
              ))}
           </div>
@@ -94,7 +96,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
              <div>
                 <p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">Toys Collection</p>
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">Trendy Variatey</h2>
+                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif ">Trendy Variatey</h2>
              </div>
           <div className="flex gap-2">
             <Link href="/clothes">
@@ -118,8 +120,8 @@ export default function Home() {
                         height={500}
                      />
                   </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic">Dobby Bears</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm">450 EGP</p>
+                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 font-serif">Dobby Bears</h3>
+                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
                </div>
              ))}
           </div>
@@ -132,10 +134,12 @@ export default function Home() {
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">Trendy Variatey</h2>
              </div>
           <div className="flex gap-2">
+            <Link href="/clothes">
   <button className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">
     Discover All
     <FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
   </button>
+  </Link>
 </div>
           </div>
           {/* Responsive Grid: 2 cols on mobile, 4 on desktop */}
@@ -151,8 +155,8 @@ export default function Home() {
                         height={500}
                      />
                   </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 italic">Dobby Bears</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm">450 EGP</p>
+                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1  font-serif">Dobby Bears</h3>
+                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
                </div>
              ))}
           </div>
@@ -169,8 +173,8 @@ export default function Home() {
                      </div>
                      <div className="flex-1">
                         <div className="flex text-yellow-400 gap-0.5 mb-1 text-[8px] md:text-[10px]"><FaStar/><FaStar/><FaStar/><FaStar/></div>
-                        <h4 className="font-bold text-gray-800 text-xs md:text-sm line-clamp-1">Elegant Party Dress</h4>
-                        <p className="text-loly-sky font-bold text-sm">890 EGP</p>
+                        <h4 className="font-bold text-gray-800 text-xs md:text-sm line-clamp-1 font-serif">Elegant Party Dress</h4>
+                        <p className="text-loly-sky font-bold text-sm font-serif">890 EGP</p>
                      </div>
                      <button className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-loly-rose transition-colors shrink-0">
                         <FaPlus size={10}/>
@@ -195,7 +199,7 @@ export default function Home() {
                   <div className="flex items-center gap-3">
                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-loly-pink/20 border border-white shadow-sm"></div>
                      <div>
-                        <p className="font-bold text-[10px] md:text-sm text-gray-800 uppercase">Sarah Ahmed</p>
+                        <p className="font-bold text-[10px] md:text-sm text-gray-800 uppercase font-serif">Sarah Ahmed</p>
                         <p className="text-gray-400 text-[8px] md:text-[10px]">Happy Mother</p>
                      </div>
                   </div>
