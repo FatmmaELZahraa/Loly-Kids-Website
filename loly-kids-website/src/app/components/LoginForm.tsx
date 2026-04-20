@@ -135,6 +135,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
           </div>
 
           <button 
+            onClick={() => window.location.href = '/'}
             type="submit"
             className="w-full bg-loly-pink text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all"
           >
