@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-// استيراد كافة الأيقونات من Font Awesome
 import { 
   FaTruck, 
   FaMoneyBillWave, 
@@ -33,10 +32,10 @@ export default function CheckoutPage() {
           {/* --- Section 1: Shipping Details --- */}
           <section className="space-y-8 animate-in fade-in slide-in-from-left-4 duration-700">
             <h2 className="text-2xl font-bold text-gray-800 font-serif italic text-left flex items-center gap-3">
-              <FaTruck className="text-loly-sky" /> Shipping Information
+              <FaTruck className="text-loly-sky font-serif" /> Shipping Information
             </h2>
             
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+            <form className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left font-serif">
             <div>
                 <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">Governorate</label>
                 <input type="text" placeholder="Cairo / Giza" className="w-full bg-gray-50 border border-gray-100 rounded-2xl px-5 py-3.5 focus:border-loly-pink outline-none transition-all text-sm" />
@@ -117,8 +116,8 @@ export default function CheckoutPage() {
             {/* Order Finalize */}
             <div className="mt-10 pt-6 border-t border-gray-200">
               <div className="flex justify-between items-center mb-6">
-                <span className="font-bold text-gray-400 text-xs uppercase tracking-widest">Total Due</span>
-                <span className="text-2xl font-bold text-gray-800">1,250 EGP</span>
+                <span className="font-bold text-gray-400 text-xs uppercase tracking-widest font-serif">Total Due</span>
+                <span className="text-2xl font-bold text-gray-800 font-serif">1,250 EGP</span>
               </div>
               <button className="w-full bg-gray-900 text-white py-4 md:py-5 rounded-2xl font-bold text-base md:text-lg shadow-xl hover:bg-loly-sky transition-all flex items-center justify-center gap-3 active:scale-95 group">
                 Place My Order 
