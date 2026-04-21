@@ -74,6 +74,7 @@ import React, { useState } from 'react';
 import LolyLogo from './LolyLogo';
 import Link from 'next/dist/client/link';
 import { Lock, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { useRouter } from 'next/navigation'; // 1. Import the router
 
 
 
@@ -85,6 +86,16 @@ interface LoginFormProps {
 
 const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
     const [showPassword, setShowPassword] = useState(false);
+    const router = useRouter(); // 2. Initialize the router
+    const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Here you would normally call your API to register the user
+    console.log("Registering user...");
+
+    // After success, redirect to home
+    router.push('/');
+  };
   // إذا لم يكن وضع "صفحة" وكان isOpen خطأ، لا تعرض شيئاً
   if (!isPage && !isOpen) return null; 
 
@@ -111,9 +122,9 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
           <LolyLogo />
         </div>
 
-        <form className="space-y-4">
+        <form className="space-y-4 " onSubmit={handleSubmit}>
           <div className="text-left rounded-xl">
-            <label className="block text-sm font-semibold text-gray-600 mb-1 px-1">Email</label>
+            <label className="block text-sm font-semibold text-gray-600 mb-1 px-1 font-serif">Email Address</label>
             <input 
               type="email" 
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-loly-blue outline-none transition-all"
@@ -121,23 +132,30 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
             />
           </div>
 
-          <div className="text-left">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input 
-              type="password" 
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-loly-pink outline-none transition-all"
-              placeholder="••••••••"
-            />
-           
-            <p className="mt-1 text-sm text-gray-600">
-              <Link href="/forgetpass" className="text-gray-800 hover:underline">Forget Password?</Link>
-            </p>
-          </div>
+        <div className="space-y-1">
+                        <label className="text-sm font-semibold text-gray-600 px-1 font-serif"> Password</label>
+                        <div className="relative">
+                          <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                          <input 
+                            required
+                            type={showPassword ? "text" : "password"}
+                            placeholder="••••••••"
+                            className="w-full pl-12 pr-12 py-3 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-loly-pink outline-none transition-all bg-gray-50/50 placeholder:text-left text-left"
+                          />
+                          <button 
+                            type="button"
+                            onClick={() => setShowPassword(!showPassword)}
+                            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-loly-pink transition-colors"
+                          >
+                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                          </button>
+                        </div>
+                      </div>
 
           <button 
             onClick={() => window.location.href = '/'}
             type="submit"
-            className="w-full bg-loly-pink text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all"
+            className="w-full bg-loly-pink text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all font-serif"
           >
             Login
           </button>
@@ -146,7 +164,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
         </form>
      <Link href="/signup">
         <button 
-          className="w-full bg-loly-blue text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all mt-4"
+          className="w-full bg-loly-blue text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all mt-4 font-serif"
         >
           Don't have an account ? Sign Up
         </button>
