@@ -49,6 +49,7 @@ export default function Home() {
 <Image
   src="/kids-holding-donation-box.jpg" 
   alt="Hero" 
+  priority
   className="w-4/5 md:w-full h-auto max-w-md md:max-w-xl mx-auto relative z-10 drop-shadow-2xl rounded-full border-4 border-[#87CEEB] object-cover aspect-square " 
   width={400}
                         height={500}

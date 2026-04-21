@@ -143,6 +143,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
                             className="w-full pl-12 pr-12 py-3 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-loly-pink outline-none transition-all bg-gray-50/50 placeholder:text-left text-left"
                           />
                           <button 
+                          suppressHydrationWarning
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
                             className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-loly-pink transition-colors"
@@ -150,11 +151,16 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
                         </div>
+                        <Link href='/forgetpass' className="text-sm text-loly-pink hover:underline font-serif">
+                          Forgot your password?
+                        </Link>
+
                       </div>
 
           <button 
             onClick={() => window.location.href = '/'}
             type="submit"
+            suppressHydrationWarning
             className="w-full bg-loly-pink text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all font-serif"
           >
             Login
@@ -164,6 +170,7 @@ const LoginForm = ({ isOpen, onClose, isPage = false }: LoginFormProps) => {
         </form>
      <Link href="/signup">
         <button 
+        suppressHydrationWarning
           className="w-full bg-loly-blue text-white font-bold py-3 rounded-xl shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all mt-4 font-serif"
         >
           Don't have an account ? Sign Up
