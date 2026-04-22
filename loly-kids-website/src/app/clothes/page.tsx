@@ -86,6 +86,10 @@ export default function ProductsPage() {
             </div>
 
             {/* --- Products Grid --- */}
+            <Link 
+  href="/productdetails" 
+  className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif flex justify-center items-center"
+>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 text-left">
               {products.map((product) => (
                 <div key={product.id} className="group bg-white rounded-[2.5rem] border border-gray-100 p-4 hover:shadow-2xl hover:shadow-loly-pink/10 transition-all duration-500 relative font-serif">
@@ -144,6 +148,7 @@ export default function ProductsPage() {
                 </div>
               ))}
             </div>
+            </Link>
           </div>
         </div>
       </main>
