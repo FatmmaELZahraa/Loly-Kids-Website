@@ -4,6 +4,9 @@ import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Image from 'next/image';
+import Link from 'next/link';
+ 
+
 import { FaStar, FaShoppingCart, FaEye, FaFilter, FaChevronDown } from 'react-icons/fa';
 
 export default function ProductsPage() {
@@ -104,9 +107,9 @@ export default function ProductsPage() {
                     />
                     {/* Hover Actions */}
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                       <button className="bg-white p-3 rounded-full text-loly-sky shadow-lg hover:bg-loly-sky hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 duration-300">
+                       {/* <button className="bg-white p-3 rounded-full text-loly-sky shadow-lg hover:bg-loly-sky hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 duration-300">
                           <FaEye />
-                       </button>
+                       </button> */}
                     </div>
                   </div>
 
@@ -128,10 +131,15 @@ export default function ProductsPage() {
                         <FaShoppingCart />
                       </button>
                     </div>
-    
-                    <button className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif">
-                       Show Details
-                    </button>
+
+                  <Link 
+  href="/productdetails" 
+  className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif flex justify-center items-center"
+>
+  Show Details
+</Link>
+              
+                 
                   </div>
                 </div>
               ))}

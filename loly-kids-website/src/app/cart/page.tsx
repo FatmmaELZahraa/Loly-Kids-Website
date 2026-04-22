@@ -92,7 +92,7 @@ export default function CartPage() {
                     
                     <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-full px-3 py-1">
                       <button onClick={() => updateQuantity(item.id, -1)} className="text-gray-400 hover:text-loly-rose transition-colors"><FaMinus size={10}/></button>
-                      <span className="font-bold text-gray-700 min-w-[20px] text-center">{item.quantity}</span>
+                      <span className="font-bold text-gray-700 min-w-20px text-center">{item.quantity}</span>
                       <button onClick={() => updateQuantity(item.id, 1)} className="text-gray-400 hover:text-loly-sky transition-colors"><FaPlus size={10}/></button>
                     </div>
                   </div>
