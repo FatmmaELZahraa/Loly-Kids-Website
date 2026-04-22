@@ -108,6 +108,7 @@ export default function ProductDetails() {
                 {availableSizes.map(size => (
                   <button
                     key={size}
+                    suppressHydrationWarning
                     onClick={() => { setSelectedSize(size); setSelectedColor(""); }}
                     className={`px-6 py-2.5 rounded-2xl font-bold text-sm transition-all border-2 ${selectedSize === size ? 'border-loly-pink bg-loly-pink text-white shadow-lg' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-loly-pink/30'}`}
                   >
@@ -127,6 +128,7 @@ export default function ProductDetails() {
                   {colorsForSelectedSize.map(color => (
                     <button
                       key={color}
+                      suppressHydrationWarning
                       onClick={() => setSelectedColor(color)}
                       className={`px-6 py-2.5 rounded-2xl font-bold text-sm transition-all border-2 ${selectedColor === color ? 'border-loly-sky bg-loly-sky text-white shadow-lg' : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-loly-sky/30'}`}
                     >
@@ -151,6 +153,7 @@ export default function ProductDetails() {
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
+                suppressHydrationWarning
                   disabled={!currentVariant || currentVariant.stock === 0}
                   onClick={handleAddToCart}
                   className={`flex-1 flex items-center justify-center gap-3 py-5 font-serif rounded-[2rem] font-bold text-lg transition-all active:scale-95 shadow-xl ${(!currentVariant || currentVariant.stock === 0) ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-gray-900 text-white hover:bg-loly-sky shadow-loly-rose/10'}`}

@@ -30,6 +30,7 @@ const Navbar = () => {
         {/* LEFT: Icons & Mobile Menu Button */}
         <div className="flex items-center gap-2 sm:gap-4 md:min-w-[120px]">
           <button 
+          suppressHydrationWarning
             onClick={() => setIsMobileMenuOpen(true)}
             className="md:hidden p-2 text-loly-sky hover:bg-gray-50 rounded-full transition-colors"
           >
@@ -43,7 +44,7 @@ const Navbar = () => {
                <FaRegUser className="w-4 h-4 md:w-6 md:h-6" />
             </Link>
            <Link href="/cart">
-            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1">
+            <button className="relative text-loly-sky hover:scale-110 transition-transform p-1" suppressHydrationWarning>
               <FaShoppingBag className="w-4 h-4 md:w-6 md:h-6" />
               <span className="absolute -top-1 -right-1 bg-loly-rose text-white text-[8px] md:text-[9px] w-4 h-4 flex items-center justify-center rounded-full border border-white">
                 0
@@ -51,7 +52,7 @@ const Navbar = () => {
             </button>
             </Link>
             <Link href="/userreview">
-              <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group">
+              <button className="relative text-loly-sky hover:scale-110 transition-transform p-1 group" suppressHydrationWarning>
               <Bell className="w-5 h-5 md:w-6 md:h-6" />
               <span className="absolute top-1 right-1 flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-loly-rose opacity-75"></span>
@@ -79,12 +80,12 @@ const Navbar = () => {
         {/* RIGHT: Auth Buttons (Sign up hidden on mobile) */}
         <div className="flex items-center gap-2 sm:gap-3 md:min-w-150px justify-end">
           <Link href="/login" className="hidden lg:block">
-            <button className="bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all">
+            <button className="bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all font-serif">
               Sign In
             </button>
           </Link>
           <Link href="/signup" className="hidden lg:block">
-            <button className="bg-white text-loly-blue border border-loly-blue px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all">
+            <button className="bg-white text-loly-blue border border-loly-blue px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all font-serif">
               Sign Up
             </button>
           </Link>

@@ -42,6 +42,7 @@ export default function ProductsPage() {
                     <li key={cat}>
                       <button 
                         onClick={() => setSelectedCategory(cat)}
+                        suppressHydrationWarning
                         className={`w-full text-left px-4 py-2 rounded-xl transition-all ${selectedCategory === cat ? 'bg-loly-blue text-white font-bold' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
                       >
                         {cat}
@@ -77,7 +78,7 @@ export default function ProductsPage() {
               <div className="flex items-center gap-6 overflow-x-auto no-scrollbar w-full sm:w-auto">
                 <span className="text-xs font-serif text-gray-500 uppercase whitespace-nowrap ">Filter by Age:</span>
                 {['0-3M','3-6M','6-12M','1-2Y', '2-3Y', '3-5Y', '5-8Y','8-12Y'].map(age => (
-                  <button key={age} className="px-4 py-1.5 bg-white border border-gray-200 rounded-full text-xs font-bold text-gray-600 hover:border-loly-sky hover:text-loly-sky transition-all whitespace-nowrap">
+                  <button key={age} className="px-4 py-1.5 bg-white border border-gray-200 rounded-full text-xs font-bold text-gray-600 hover:border-loly-sky hover:text-loly-sky transition-all whitespace-nowrap" suppressHydrationWarning>
                     {age}
                   </button>
                 ))}
@@ -110,7 +111,7 @@ export default function ProductsPage() {
                       className="object-cover group-hover:scale-110 transition-transform duration-700" 
                     />
                     {/* Hover Actions */}
-                    <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                    <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3" suppressHydrationWarning>
                        {/* <button className="bg-white p-3 rounded-full text-loly-sky shadow-lg hover:bg-loly-sky hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 duration-300">
                           <FaEye />
                        </button> */}
@@ -131,7 +132,7 @@ export default function ProductsPage() {
                           <span className="text-gray-400 text-xs line-through">{product.oldPrice} EGP</span>
                         )}
                       </div>
-                      <button className="bg-gray-900 text-white p-4 rounded-2xl hover:bg-loly-rose transition-all shadow-lg shadow-gray-200 active:scale-90">
+                      <button className="bg-gray-900 text-white p-4 rounded-2xl hover:bg-loly-rose transition-all shadow-lg shadow-gray-200 active:scale-90" suppressHydrationWarning>
                         <FaShoppingCart />
                       </button>
                     </div>
@@ -140,7 +141,7 @@ export default function ProductsPage() {
   href="/productdetails"  */}
   {/* className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif flex justify-center items-center" */}
 {/* > */}
-   <button className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif">
+   <button className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif" suppressHydrationWarning>
                        Show Details
                     </button>
 {/* </Link> */}
