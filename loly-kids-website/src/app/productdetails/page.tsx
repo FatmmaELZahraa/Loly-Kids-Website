@@ -64,7 +64,7 @@ export default function ProductDetails() {
                 className="object-cover transition-transform duration-500 hover:scale-105"
               />
               {productData.isSale && (
-                <span className="absolute top-6 left-6 z-10 bg-loly-rose text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm animate-pulse">
+                <span className="absolute top-6 left-6 z-10 bg-loly-rose text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-sm animate-pulse ">
                       SALE
                     </span>
               )}
