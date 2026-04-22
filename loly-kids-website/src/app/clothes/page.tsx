@@ -136,12 +136,14 @@ export default function ProductsPage() {
                       </button>
                     </div>
 
-                  <Link 
-  href="/productdetails" 
-  className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif flex justify-center items-center"
->
-  Show Details
-</Link>
+                  {/* <Link 
+  href="/productdetails"  */}
+  {/* className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif flex justify-center items-center" */}
+{/* > */}
+   <button className="w-full mt-6 py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl hover:bg-gray-50 hover:text-gray-600 transition-all uppercase tracking-widest font-serif">
+                       Show Details
+                    </button>
+{/* </Link> */}
               
                  
                   </div>
