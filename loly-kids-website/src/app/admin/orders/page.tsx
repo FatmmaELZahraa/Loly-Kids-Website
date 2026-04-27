@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import Navbar from '../../components/Navbar';
+import ANavbar from '../../components/ANavbar';
 import Footer from '../../components/Footer'
 import { 
   FaSearch, FaFilter, FaFileExport, FaChevronDown, 
@@ -50,7 +50,7 @@ export default function AdminOrderList() {
 
   return (
     <>
-      <Navbar />
+      <ANavbar />
       <div className="min-h-screen bg-gray-50 pb-20" dir="ltr">
         
         <main className="max-w-7xl mx-auto px-4 md:px-6 py-10 text-left">

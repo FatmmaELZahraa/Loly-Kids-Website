@@ -7,7 +7,6 @@ import Link from "next/link";
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // منطق الصلاحيات: في المشروع الحقيقي يتم جلب هذا من الـ Auth Context أو JWT
   const adminUser = {
     role: "Super Admin", // جربي تغييرها لـ "Normal Admin" للاختبار
     name: "Fatma"
@@ -63,7 +62,7 @@ const Navbar = () => {
             {/* روابط تظهر فقط للـ Super Admin */}
             {isSuperAdmin && (
               <>
-                <li className="hover:text-loly-rose transition-colors font-serif  border-l ps-4 border-gray-100">
+                <li className="hover:text-loly-rose transition-colors font-serif   ps-4 border-gray-100">
                   <Link href="/SuperAdmin/categories">Categories</Link>
                 </li>
                 <li className="hover:text-loly-rose transition-colors font-serif ">
@@ -87,12 +86,12 @@ const Navbar = () => {
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)}></div>
           
           <div className="absolute top-0 left-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300 dir=ltr text-left">
-            <div className="p-5 flex justify-between items-center border-b">
-              <span className="font-serif italic font-bold text-loly-rose text-lg dir=ltr">Loly Admin</span>
-              <button onClick={() => setIsMobileMenuOpen(false)}>
-                <X className="w-6 h-6 text-gray-400" />
-              </button>
-            </div>
+             <div className="p-5 flex justify-between items-center ">
+                          <span className="font-serif italic font-bold text-loly-rose text-lg dir=ltr"> Super Admin Menu</span>
+                          <button onClick={() => setIsMobileMenuOpen(false)} className="hover:rotate-90 transition-transform duration-300">
+                            <X className="w-6 h-6 text-gray-400" />
+                          </button>
+                        </div>
 
             <div className="p-5 flex-1 overflow-y-auto text-left">
               <div className="mb-6 p-4 bg-gray-50 rounded-2xl border border-loly-sky/20">
@@ -101,16 +100,16 @@ const Navbar = () => {
               </div>
 
               <ul className="space-y-5 text-gray-700 font-semibold">
-                <li><Link href="/admin/orders" className="block font-serif italic hover:text-loly-sky">Orders Management</Link></li>
-                <li><Link href="/admin/products" className="block font-serif italic hover:text-loly-sky">Inventory</Link></li>
+                <li><Link href="/SuperAdmin/orders" className="block font-serif text-loly-rose ">Orders Management</Link></li>
+                <li><Link href="/SuperAdmin/products" className="block font-serif text-loly-rose">Inventory</Link></li>
 
                 {isSuperAdmin && (
                   <div className="pt-4 border-t space-y-5">
                     <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold font-serif">Super Admin Tools</p>
-                    <li><Link href="/admin/categories" className="block font-serif italic text-loly-rose">Categories</Link></li>
-                    <li><Link href="/admin/offers" className="block font-serif italic text-loly-rose">Flash Offers</Link></li>
-                    <li><Link href="/admin/emails" className="block font-serif italic text-loly-rose">Email System</Link></li>
-                    <li><Link href="/admin/reviews" className="block font-serif italic text-loly-rose">Reviews Control</Link></li>
+                    <li><Link href="/SuperAdmin/categories" className="block font-serif  text-loly-rose">Categories</Link></li>
+                    <li><Link href="/SuperAdmin/offers" className="block font-serif  text-loly-rose">Offers</Link></li>
+                    <li><Link href="/SuperAdmin/emails" className="block font-serif  text-loly-rose">Email System</Link></li>
+                    <li><Link href="/SuperAdmin/reviews" className="block font-serif  text-loly-rose">Reviews Control</Link></li>
                   </div>
                 )}
               </ul>

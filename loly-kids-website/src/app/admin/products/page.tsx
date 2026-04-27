@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import Navbar from '../../components/Navbar';
+import ANavbar from '../../components/ANavbar';
 import Footer from '../../components/Footer'
 import { 
   FaPlus, FaEdit, FaTrash, FaExclamationTriangle, 
@@ -73,7 +73,7 @@ export default function ManageProducts() {
 
   return (
     <>
-      <Navbar />
+      <ANavbar />
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-10 text-left">
           
