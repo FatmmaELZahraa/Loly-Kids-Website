@@ -1,4 +1,4 @@
-import { Readex_Pro } from "next/font/google"; // اخترت لكِ Readex Pro لأنه الأنسب للأطفال
+import { Readex_Pro } from "next/font/google"; 
 import "./globals.css";
 import QClientProviders from "../../providers/queryProvider";
 import Navbar from "../../components/ANavbar";

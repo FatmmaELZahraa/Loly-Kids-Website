@@ -11,8 +11,22 @@ const Navbar = () => {
     role: "Normal Admin",
     name: "Fatma"
   };
+  const NavItems:{label:string,href:string}[]=[
+    {
+      label:" Orders",
+      href:"orders"
+    },
+    {
+      label:"Inventory",
+      href:"products"
 
-  const isNormalAdmin = adminUser.role === "Normal Admin";
+    },
+    {
+      label:"AgeRanges",
+      href:"age-ranges"
+
+    }
+  ]
 
   return (
     <nav className="w-full shadow-sm font-sans relative z-50 bg-white">
@@ -51,12 +65,13 @@ const Navbar = () => {
         {/* CENTER: Navigation Links - Conditional Rendering */}
         <div className="hidden md:flex items-center flex-1 justify-center">
           <ul className="flex items-center gap-4 lg:gap-8 text-gray-600 font-bold text-sm">
-            <li className="hover:text-loly-sky transition-colors font-serif ">
-              <Link href="/admin/orders">Orders</Link>
+            {NavItems.map((navItem)=>(
+              <li className="hover:text-loly-sky transition-colors font-serif">
+              <Link href={`/admin/${navItem.href}`}>{navItem.label}</Link>
             </li>
-            <li className="hover:text-loly-sky transition-colors font-serif">
-              <Link href="/admin/products">Inventory</Link>
-            </li>
+
+            ))}
+           
 
            
           </ul>

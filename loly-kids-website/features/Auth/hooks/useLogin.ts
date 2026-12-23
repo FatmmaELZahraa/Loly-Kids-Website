@@ -19,7 +19,11 @@ export const useLogin = (setError: UseFormSetError<LoginValues>) => {
         router.push('/resend-verification');
         return;
       }
-      router.replace('/');
+      if (user.role === 'Admin') {
+        router.replace('/admin/products');
+      } else if (user.role === 'Customer') {
+        router.replace('/');
+      }
     },
     onError: (error, values: LoginRequest) => setFormErrors(error, values, setError),
   });
