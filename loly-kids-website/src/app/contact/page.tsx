@@ -2,9 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Clock } from 'lucide-react';
-import Navbar from '../components/Navbar';
-
-import Footer from '../components/Footer';
+;
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
@@ -16,7 +14,6 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-gray-50  pb-20 mb-10  " >
-      <Navbar />
       {/* Header Section */}
       <div className="max-w-7xl mx-auto text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-700 mt-15">
         <h1 className="text-3xl md:text-5xl font-bold text-gray-800 font-serif mb-4 italic">Get in Touch</h1>

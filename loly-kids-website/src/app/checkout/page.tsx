@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+
 import Link from 'next/link';
 import { 
   FaTruck, 
@@ -23,7 +22,6 @@ export default function CheckoutPage() {
 
   return (
     <>
-       <Navbar />
     <div className="min-h-screen flex flex-col bg-white font-sans" dir="ltr">
    
 
@@ -134,7 +132,6 @@ export default function CheckoutPage() {
 
      
     </div>
-     <Footer />
     </>
   );
 }

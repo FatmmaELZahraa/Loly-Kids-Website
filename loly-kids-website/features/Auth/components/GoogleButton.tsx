@@ -1,0 +1,19 @@
+'use client';
+import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
+import { toast } from 'sonner';
+import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
+
+export default function GoogleButton() {
+  const { mutate } = useGoogleSignIn();
+
+  return (
+    <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
+      <div className="flex justify-center mt-4">
+        <GoogleLogin
+          onSuccess={({ credential }) => credential && mutate({ idToken: credential })}
+          onError={() => toast.error('Google sign-in failed')}
+        />
+      </div>
+    </GoogleOAuthProvider>
+  );
+}

@@ -2,8 +2,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import SNavbar from '../../components/SNavbar';
-import Footer from '../../components/Footer';
+
 import { FaPlus, FaTrash, FaCalendarAlt, FaTag, FaTimes, FaSave, FaEdit } from 'react-icons/fa';
 
 const initialOffers = [
@@ -42,7 +41,7 @@ export default function OffersManagement() {
 
   return (
     <>
-      <SNavbar />
+      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12 text-left">
           
@@ -166,7 +165,7 @@ export default function OffersManagement() {
           )}
         </main>
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

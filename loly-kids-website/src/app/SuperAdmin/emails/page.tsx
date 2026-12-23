@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import SNavbar from '../../components/SNavbar';
-import Footer from '../../components/Footer';
+
 import { FaEnvelope, FaEdit, FaSave, FaCode, FaTimes, FaTerminal } from 'react-icons/fa';
 
 
@@ -54,7 +53,7 @@ export default function EmailTemplates() {
 
   return (
     <>
-      <SNavbar />
+      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12 text-left">
           
@@ -161,7 +160,7 @@ export default function EmailTemplates() {
           )}
         </main>
       </div>
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 
 import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+
 import { 
   FaCheckCircle, 
   FaFileInvoice, 
@@ -32,7 +31,6 @@ export default function OrderConfirmationPage() {
 
   return (
     <> 
-      <Navbar />
       <div className="min-h-screen flex flex-col bg-white font-sans" dir="ltr">
         <main className="flex-1 max-w-5xl mx-auto w-full px-4 md:px-6 py-12 md:py-20">
           
@@ -136,7 +134,6 @@ export default function OrderConfirmationPage() {
           </div>
         </main>
       </div>
-      <Footer />
     </>
   );
 }

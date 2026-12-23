@@ -1,8 +1,6 @@
 "use client";
 
 import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
 import Image from 'next/image';
 import { FaStar, FaRegStar, FaPen, FaCheckCircle, FaHeart } from 'react-icons/fa';
 
@@ -21,7 +19,7 @@ export default function ReviewPage() {
   if (isSubmitted) {
     return (
         <>
-         <Navbar />
+         {/* <Navbar /> */}
       <div className="min-h-screen flex flex-col bg-white" dir="ltr">
        
         <main className="flex-1 flex items-center justify-center p-6">
@@ -39,14 +37,13 @@ export default function ReviewPage() {
         </main>
        
       </div>
-       <Footer />
       </>
     );
   }
 
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
     <div className="min-h-screen flex flex-col bg-white" dir="ltr">
     
 
@@ -140,7 +137,6 @@ export default function ReviewPage() {
 
    
     </div>
-       <Footer />
     </>
   );
 }

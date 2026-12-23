@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import SNavbar from '../../components/SNavbar';
 
-import Footer from '../../components/Footer'
 import { 
   FaSearch, FaFilter, FaFileExport, FaChevronDown, 
   FaChevronUp, FaWhatsapp, FaBoxOpen, FaExclamationTriangle 
@@ -51,7 +49,7 @@ export default function AdminOrderList() {
 
   return (
     <>
-      <SNavbar />
+      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 pb-20" dir="ltr">
         
         <main className="max-w-7xl mx-auto px-4 md:px-6 py-10 text-left">
@@ -212,7 +210,6 @@ export default function AdminOrderList() {
 </div>
         </div>
       </div>
-      <Footer/>
     </>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+
 import Image from 'next/image';
 import { FaStar, FaShoppingCart, FaCheckCircle, FaExclamationTriangle, FaHeart } from 'react-icons/fa';
 
@@ -49,7 +48,6 @@ export default function ProductDetails() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <Navbar />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-10 md:py-20 text-left" dir="ltr">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -170,7 +168,6 @@ export default function ProductDetails() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

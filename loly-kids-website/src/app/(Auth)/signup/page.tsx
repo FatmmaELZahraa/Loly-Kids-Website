@@ -1,6 +1,8 @@
-"use client"; 
+"use client";
+import SignupForm from "../../../../features/Auth/components/SignupForm";
 
-import SignupForm from "../components/SignupForm";
+ 
+
 
 export default function SignupPage() {
   return (

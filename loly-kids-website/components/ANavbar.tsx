@@ -8,7 +8,7 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const adminUser = {
-    role: "Normal Admin", // جربي تغييرها لـ "Normal Admin" للاختبار
+    role: "Normal Admin",
     name: "Fatma"
   };
 

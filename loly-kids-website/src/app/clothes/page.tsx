@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+
 import Image from 'next/image';
 import Link from 'next/link';
  
@@ -21,7 +20,6 @@ export default function ProductsPage() {
 
   return (
     <>
-     <Navbar />
     <div className="min-h-screen flex flex-col bg-white" dir="ltr">
      
 
@@ -158,7 +156,6 @@ export default function ProductsPage() {
 
     
     </div>
-      <Footer />
     </>
   );
 }

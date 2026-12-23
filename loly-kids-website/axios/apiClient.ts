@@ -1,0 +1,126 @@
+import axios, {
+  AxiosError,
+  InternalAxiosRequestConfig,
+} from "axios";
+import Cookies from "js-cookie";
+import { APIURL } from "../constant/api";
+const NO_REFRESH = [
+  'auth/login',
+  'auth/register',
+  'auth/google',
+  'auth/refresh',
+  'auth/forgot-password',
+  'auth/reset-password',
+  'auth/verify-email',
+  'auth/resend-verification',
+];
+const api = axios.create({
+  baseURL: APIURL,
+  withCredentials: true,
+});
+
+api.interceptors.request.use((config) => {
+  return config;
+});
+
+let isRefreshing = false;
+
+let queue: {
+  resolve: () => void;
+  reject: (error: unknown) => void;
+}[] = [];
+
+function processQueue(error?: unknown) {
+  queue.forEach(({ resolve, reject }) => {
+    if (error) {
+      reject(error);
+    } else {
+      resolve();
+    }
+  });
+
+  queue = [];
+}
+
+api.interceptors.response.use(
+  (response) => response,
+
+  async (error: AxiosError) => {
+     const url: string = error.config?.url ?? '';
+
+    // return the original error, no refresh
+    if (NO_REFRESH.some((path) => url.includes(path))) {
+      return Promise.reject(error);
+    }
+    const originalRequest =
+      error.config as InternalAxiosRequestConfig & {
+        _retry?: boolean;
+      };
+
+    if (
+      error.response?.status !== 401 ||
+      !originalRequest ||
+      originalRequest._retry
+    ) {
+      return Promise.reject(error);
+    }
+
+    // Never refresh the refresh request itself
+    if (originalRequest.url?.includes("/Auth/refresh")) {
+      redirectToLogin();
+      return Promise.reject(error);
+    }
+
+    // Another request is already refreshing
+    if (isRefreshing) {
+      return new Promise<void>((resolve, reject) => {
+        queue.push({
+          resolve,
+          reject,
+        });
+      }).then(() => {
+        return api(originalRequest);
+      });
+    }
+
+    originalRequest._retry = true;
+    isRefreshing = true;
+
+    try {
+      const res = await axios.post(
+        `${APIURL}auth/refresh/`,
+        {},
+        {
+          withCredentials: true,
+        }
+      );
+
+      processQueue();
+
+      return api(originalRequest);
+    } catch (refreshError) {
+      processQueue(refreshError);
+
+      // redirectToLogin();
+
+      return Promise.reject(refreshError);
+    } finally {
+      isRefreshing = false;
+    }
+  }
+);
+
+function redirectToLogin() {
+  if (typeof window === "undefined") return;
+
+  const pathname = window.location.pathname;
+
+  const locale =
+    pathname.match(/^\/(en|ar)(?=\/|$)/)?.[1] ||
+    Cookies.get("NEXT_LOCALE")?.split("-")[0] ||
+    "ar";
+
+  window.location.href = `/${locale}/login`;
+}
+
+export default api;

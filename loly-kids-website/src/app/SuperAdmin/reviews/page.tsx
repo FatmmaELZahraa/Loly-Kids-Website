@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import SNavbar from '../../components/SNavbar';
-import Footer from '../../components/Footer';
+
 import { 
   FaStar, FaCheck, FaTrash, FaUserCircle, 
   FaFilter, FaSearch, FaCommentSlash, FaCheckCircle, FaClock 
@@ -58,7 +57,7 @@ export default function ModerateReviews() {
 
   return (
     <>
-      <SNavbar />
+      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-12 text-left">
           
@@ -152,7 +151,6 @@ export default function ModerateReviews() {
           </div>
         </main>
       </div>
-      <Footer />
     </>
   );
 }

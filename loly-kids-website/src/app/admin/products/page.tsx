@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
-import ANavbar from '../../components/ANavbar';
-import Footer from '../../components/Footer'
+import  { useState } from 'react';
+
 import { 
   FaPlus, FaEdit, FaTrash, FaExclamationTriangle, 
   FaBox, FaTimes, FaSave, FaUpload, FaBoxOpen, FaTimesCircle 
@@ -73,7 +72,6 @@ export default function ManageProducts() {
 
   return (
     <>
-      <ANavbar />
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-10 text-left">
           
@@ -215,7 +213,6 @@ export default function ManageProducts() {
           </div>
         )}
       </div>
-      <Footer />
     </>
   );
 }

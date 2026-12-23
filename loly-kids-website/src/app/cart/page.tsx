@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import  { useState } from 'react';
+
 import Image from 'next/image';
 import { FaTrashAlt, FaPlus, FaMinus, FaShoppingBag, FaArrowLeft } from 'react-icons/fa';
 import Link from 'next/link';
@@ -45,7 +44,6 @@ export default function CartPage() {
 
   return (
 <>   
-     <Navbar />
     <div className="min-h-screen flex flex-col bg-white" dir="ltr">
    
 
