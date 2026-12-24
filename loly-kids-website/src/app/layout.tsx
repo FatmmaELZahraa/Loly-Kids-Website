@@ -1,8 +1,6 @@
 import { Readex_Pro } from "next/font/google"; 
 import "./globals.css";
 import QClientProviders from "../../providers/queryProvider";
-import Navbar from "../../components/ANavbar";
-import Footer from "../../components/Footer";
 // {
 //   "identifier": "admin@example.com",
 //   "password": "admin@loly1579"
@@ -19,14 +17,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <body className={`${readex.variable} font-sans`}>
         <QClientProviders>
-          <Navbar />
-  
-    
           {children}
-           <Footer />
           </QClientProviders>
       </body>
     </html>

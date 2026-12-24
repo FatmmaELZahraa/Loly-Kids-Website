@@ -3,7 +3,7 @@ import axios, {
   InternalAxiosRequestConfig,
 } from "axios";
 import Cookies from "js-cookie";
-import { APIURL } from "../constant/api";
+import { APIURL, DevAPIURL } from "../constant/api";
 const NO_REFRESH = [
   'auth/login',
   'auth/register',
@@ -14,11 +14,16 @@ const NO_REFRESH = [
   'auth/verify-email',
   'auth/resend-verification',
 ];
+interface ApiErrorResponse {
+  code?: string;
+  message?: string;
+  status?: string;
+}
 const api = axios.create({
-  baseURL: APIURL,
+  baseURL: DevAPIURL,
   withCredentials: true,
 });
-
+ const WRONG_PASSWORD_CODE = 'Auth.InvalidCredentials';
 api.interceptors.request.use((config) => {
   return config;
 });
@@ -45,9 +50,11 @@ function processQueue(error?: unknown) {
 api.interceptors.response.use(
   (response) => response,
 
-  async (error: AxiosError) => {
+  async (error: AxiosError<ApiErrorResponse>) => {
      const url: string = error.config?.url ?? '';
+     
 
+      
     // return the original error, no refresh
     if (NO_REFRESH.some((path) => url.includes(path))) {
       return Promise.reject(error);
@@ -56,7 +63,9 @@ api.interceptors.response.use(
       error.config as InternalAxiosRequestConfig & {
         _retry?: boolean;
       };
-
+      if (error.response?.data?.code === WRONG_PASSWORD_CODE) {
+        return Promise.reject(error);
+      }
     if (
       error.response?.status !== 401 ||
       !originalRequest ||
@@ -66,7 +75,7 @@ api.interceptors.response.use(
     }
 
     // Never refresh the refresh request itself
-    if (originalRequest.url?.includes("/Auth/refresh")) {
+    if (originalRequest.url?.includes("/auth/refresh")) {
       redirectToLogin();
       return Promise.reject(error);
     }
@@ -88,7 +97,7 @@ api.interceptors.response.use(
 
     try {
       const res = await axios.post(
-        `${APIURL}auth/refresh/`,
+        `${DevAPIURL}auth/refresh/`,
         {},
         {
           withCredentials: true,

@@ -49,6 +49,7 @@ export default function AdminOrderList() {
 
   return (
     <>
+      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 pb-20" dir="ltr">
         
         <main className="max-w-7xl mx-auto px-4 md:px-6 py-10 text-left">
@@ -63,7 +64,7 @@ export default function AdminOrderList() {
 <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
     
     {/* Manage Products Button */}
-    <Link href="/admin/products" className="w-full sm:w-auto">
+    {/* <Link href="/admin/products" className="w-full sm:w-auto">
       <button 
         className="w-full flex items-center justify-center gap-2 bg-loly-sky text-white px-6 py-3.5 rounded-2xl font-bold hover:bg-gray-800 transition-all shadow-lg active:scale-95 text-sm" 
         suppressHydrationWarning
@@ -71,7 +72,7 @@ export default function AdminOrderList() {
         <FaBoxOpen className="text-lg" /> 
         Manage Products
       </button>
-    </Link>
+    </Link> */}
 
     {/* Export CSV Button */}
     <button 
