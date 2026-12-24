@@ -24,7 +24,7 @@ export default async function Page({
     { client }
   ),
 ]);
-
+ console.log("products",products)
 const highestPrice = expensive.items[0]?.maxEffectivePrice ?? 0;
 
 return (

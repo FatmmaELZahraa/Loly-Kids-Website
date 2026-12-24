@@ -12,6 +12,9 @@ export default async function AdminLayout({
 
   try {
     currentAdmin = await getAdminMe({ client: serverApi });
+    console.log("currentAdmin",currentAdmin)
+    if(currentAdmin?.user.role!=="Admin")
+      redirect('/');
   } catch {
     redirect('/login');
   }

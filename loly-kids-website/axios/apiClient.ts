@@ -75,7 +75,7 @@ api.interceptors.response.use(
     }
 
     // Never refresh the refresh request itself
-    if (originalRequest.url?.includes("/Auth/refresh")) {
+    if (originalRequest.url?.includes("/auth/refresh")) {
       redirectToLogin();
       return Promise.reject(error);
     }
@@ -97,7 +97,7 @@ api.interceptors.response.use(
 
     try {
       const res = await axios.post(
-        `${APIURL}auth/refresh/`,
+        `${DevAPIURL}auth/refresh/`,
         {},
         {
           withCredentials: true,

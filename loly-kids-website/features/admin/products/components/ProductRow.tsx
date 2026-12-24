@@ -1,0 +1,142 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import {
+  FaBox,
+  FaEdit,
+  FaTrash,
+} from 'react-icons/fa';
+
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  Button,
+} from '@mui/material';
+
+import { useDeleteProduct } from '../hooks/useDeleteProduct';
+import type { AdminProduct } from '../products.types';
+import { mediaUrl } from '../../../productDetails/utils/media-url';
+
+interface ProductRowProps {
+  product: AdminProduct;
+  onEdit: () => void;
+}
+
+export default function ProductRow({
+  product,
+  onEdit,
+}: ProductRowProps) {
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+
+  const remove = useDeleteProduct();
+
+  const handleDelete = () => {
+    remove.mutate(product.id, {
+      onSuccess: () => {
+        setIsDeleteDialogOpen(false);
+      },
+    });
+  };
+
+  const handleClose = () => {
+    if (remove.isPending) return;
+
+    setIsDeleteDialogOpen(false);
+  };
+
+  return (
+    <>
+      <div className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 p-5 flex flex-col md:flex-row items-center gap-5">
+        <div className="relative w-24 h-24 shrink-0 rounded-3xl overflow-hidden bg-gray-50 flex items-center justify-center text-gray-300">
+          {product.primaryImageCardUrl ? (
+            <Image
+              src={mediaUrl(product.primaryImageCardUrl)}
+              alt={product.name}
+              fill
+              sizes="96px"
+              className="object-cover"
+            />
+          ) : (
+            <FaBox size={28} />
+          )}
+        </div>
+
+        <div className="flex-1">
+          <h3 className="font-bold text-gray-800">
+            {product.name}
+          </h3>
+
+          <p className="text-sm text-loly-sky font-bold">
+            {product.basePrice} EGP
+          </p>
+
+          <p className="text-sm text-gray-500">
+            {product.variantCount} variants · {product.totalStock} in stock
+            {!product.isActive && ' · Inactive'}
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label="Edit"
+            onClick={onEdit}
+            className="p-3 text-gray-400 hover:text-loly-rose"
+          >
+            <FaEdit />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Delete"
+            onClick={() => setIsDeleteDialogOpen(true)}
+            className="p-3 text-gray-400 hover:text-red-500"
+          >
+            <FaTrash />
+          </button>
+        </div>
+      </div>
+
+      <Dialog
+        open={isDeleteDialogOpen}
+        onClose={handleClose}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogTitle className="font-bold">
+          Delete Product
+        </DialogTitle>
+
+        <DialogContent>
+          <DialogContentText>
+            Are you sure you want to delete "{product.name}"?
+            This action cannot be undone.
+          </DialogContentText>
+        </DialogContent>
+
+        <DialogActions className="p-4">
+          <Button
+            onClick={handleClose}
+            disabled={remove.isPending}
+            color="inherit"
+          >
+            Cancel
+          </Button>
+
+          <Button
+            onClick={handleDelete}
+            disabled={remove.isPending}
+            color="error"
+            variant="contained"
+          >
+            {remove.isPending ? 'Deleting...' : 'Delete'}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
+}
