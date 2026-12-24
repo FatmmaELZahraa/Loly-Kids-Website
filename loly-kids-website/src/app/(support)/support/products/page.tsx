@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import  { useState } from 'react';
 
 import { 
   FaPlus, FaEdit, FaTrash, FaExclamationTriangle, 
@@ -72,7 +72,6 @@ export default function ManageProducts() {
 
   return (
     <>
-      {/* <SNavbar /> */}
       <div className="min-h-screen bg-gray-50 flex flex-col" dir="ltr">
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 md:px-6 py-10 text-left">
           
@@ -83,15 +82,15 @@ export default function ManageProducts() {
               <p className="text-gray-400 text-sm">Manage your stock, variants, and catalog</p>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
-              {/* <Link href="/admin/orders" className="w-full sm:w-auto">
+              <Link href="/admin/orders" className="w-full sm:w-auto">
                 <button className="w-full flex items-center justify-center gap-2 bg-white border-2 border-loly-sky text-loly-sky px-8 py-4 rounded-2xl font-bold hover:bg-loly-sky hover:text-white transition-all shadow-lg active:scale-95 group">
                   <FaBoxOpen className="group-hover:scale-110 transition-transform text-lg" />
                   <span>Manage Orders</span>
                 </button>
-              </Link> */}
+              </Link>
               <button 
                 onClick={openAddModal}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gray-900  text-white px-8 py-4 rounded-2xl font-bold hover:bg-loly-sky transition-all shadow-xl active:scale-95 group"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-loly-sky text-white px-8 py-4 rounded-2xl font-bold hover:bg-gray-900 transition-all shadow-xl active:scale-95 group"
               >
                 <FaPlus className="group-hover:rotate-90 transition-transform text-lg" />
                 <span>Add Product</span>
@@ -207,14 +206,13 @@ export default function ManageProducts() {
               <div className="p-8 border-t border-gray-100 flex gap-4 bg-gray-50">
                 <button onClick={() => setIsModalOpen(false)} className="flex-1 py-4 rounded-2xl font-bold text-gray-400 bg-white border border-gray-100">Cancel</button>
                 <button className="flex-1 py-4 rounded-2xl font-bold text-white bg-gray-900 hover:bg-loly-rose transition-all flex items-center justify-center gap-2 shadow-xl">
-                  {editingProduct ? 'Update Product' : 'Save Product'}
+                  <FaSave /> {editingProduct ? 'Update Product' : 'Save Product'}
                 </button>
               </div>
             </div>
           </div>
         )}
       </div>
-      {/* <Footer /> */}
     </>
   );
 }

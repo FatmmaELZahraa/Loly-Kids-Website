@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { FaRegUser, FaShieldAlt } from 'react-icons/fa'; // أضفت أيقونة درع للـ Admin
 import Link from "next/link";
 
-const Navbar = () => {
+const SupportNavbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const adminUser = {
@@ -66,7 +66,7 @@ const Navbar = () => {
         <div className="hidden md:flex items-center flex-1 justify-center">
           <ul className="flex items-center gap-4 lg:gap-8 text-gray-600 font-bold text-sm">
             {NavItems.map((navItem)=>(
-              <li className="hover:text-loly-sky transition-colors font-serif">
+              <li key={navItem.label} className="hover:text-loly-sky transition-colors font-serif">
               <Link href={`/admin/${navItem.href}`}>{navItem.label}</Link>
             </li>
 
@@ -115,7 +115,7 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default SupportNavbar;
 
 
 
