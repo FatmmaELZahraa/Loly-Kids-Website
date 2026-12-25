@@ -129,7 +129,7 @@ function redirectToLogin() {
     Cookies.get("NEXT_LOCALE")?.split("-")[0] ||
     "ar";
 
-  window.location.href = `/${locale}/login`;
+  window.location.href = `/login`;
 }
 
 export default api;

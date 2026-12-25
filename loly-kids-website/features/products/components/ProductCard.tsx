@@ -4,11 +4,14 @@ import Link from 'next/link';
 import { FaShoppingCart } from 'react-icons/fa';
 import { APIURL } from '../../../constant/api';
 import type { Product } from '../products.types';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 export default function ProductCard({ product }: { product: Product }) {
   const { id, name, basePrice, minEffectivePrice: min, maxEffectivePrice: max } = product;
   const onSale = max < basePrice;
   const href = `/clothes/${id}`;
+  const addToCart = useAddToCart();
+
 
   return (
     <div className="group relative bg-white rounded-[2.5rem] border border-gray-100 p-4 hover:shadow-2xl transition-all font-serif">
@@ -34,14 +37,14 @@ export default function ProductCard({ product }: { product: Product }) {
             <span className="text-loly-sky font-bold text-xl">{min < max && 'From '}{min} EGP</span>
             {onSale && <span className="text-gray-400 text-xs line-through">{basePrice} EGP</span>}
           </div>
-          <button
+          {/* <button
             type="button"
             aria-label="Add to cart"
             disabled={!product.isInStock}
             className="bg-gray-900 text-white p-4 rounded-2xl hover:bg-loly-rose disabled:opacity-40"
           >
             <FaShoppingCart />
-          </button>
+          </button> */}
         </div>
         <Link href={href} className="mt-6 block text-center py-2.5 text-xs font-bold text-gray-400 border border-gray-100 rounded-xl uppercase tracking-widest hover:bg-gray-50">
           Show Details

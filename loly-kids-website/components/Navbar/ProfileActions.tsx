@@ -4,10 +4,12 @@ import { FaRegUser, FaShoppingBag } from 'react-icons/fa';
 
 interface ProfileActionsProps {
   isAuthenticated: boolean;
+  cartCount:number
 }
 
 export default function ProfileActions({
   isAuthenticated,
+  cartCount
 }: ProfileActionsProps) {
   return (
     <div className="flex items-center gap-1 sm:gap-3">
@@ -25,7 +27,7 @@ export default function ProfileActions({
         <span className="relative text-loly-sky p-1 inline-block">
           <FaShoppingBag className="w-4 h-4 md:w-6 md:h-6" />
           <span className="absolute -top-1 -right-1 bg-loly-rose text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full">
-            0
+            {cartCount}
           </span>
         </span>
       </Link>

@@ -3,10 +3,13 @@ import { useState } from 'react';
 import { FaShoppingCart, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
 import OptionPicker from './OptionPicker';
 import { ProductDetails } from '../product.types';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 const unique = (values: (string | null)[]) => [...new Set(values.filter((v): v is string => !!v))];
 
 export default function ProductPurchase({ product }: { product: ProductDetails }) {
+  const addToCart = useAddToCart();
+
   const [size, setSize] = useState('');
   const [color, setColor] = useState('');
 
@@ -42,7 +45,10 @@ export default function ProductPurchase({ product }: { product: ProductDetails }
       )}
 
       {/* connect to the cart module later */}
-      <button type="button" disabled={!variant?.isInStock}
+      <button type="button"  disabled={!variant?.isInStock || addToCart.isPending}
+  onClick={() => variant && addToCart.mutate({
+    itemType: 1, productId: product.id, variantId: variant.id, packageOfferId: null, quantity: 1,
+  })}
         className="w-full flex items-center justify-center gap-3 py-5 rounded-[2rem] font-bold text-lg bg-gray-900 text-white hover:bg-loly-sky disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed">
         Add to Cart <FaShoppingCart />
       </button>

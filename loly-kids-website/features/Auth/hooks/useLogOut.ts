@@ -10,8 +10,9 @@ export const useLogout = () => {
     mutationFn: logOutApi,
     meta: { inlineError: true },
     onSuccess: () => {
+      router.refresh()
         router.replace('/');
-        router.refresh()
+        
       
     },
   });

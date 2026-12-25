@@ -38,8 +38,6 @@ export default async function proxy(request: NextRequest) {
 
   const jwt = request.cookies.get('loly_access')?.value;
   const refreshToken = request.cookies.get('loly_refresh')?.value;
-  console.log("jwt",jwt)
-  console.log("refreshToken",refreshToken)
 
   if (jwt && !isTokenExpired(jwt)) return NextResponse.next();
   if (!refreshToken) return redirectToLogin(request);

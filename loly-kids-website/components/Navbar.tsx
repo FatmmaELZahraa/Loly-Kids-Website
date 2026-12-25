@@ -8,6 +8,7 @@ import CenterLinks from './Navbar/CenterLinks';
 import AuthActions from './Navbar/AuthActions';
 import CategoriesNav from './Navbar/CategoriesNav';
 import MobileMenu from './Navbar/MobileMenu';
+import { useCart } from '../features/cart/hooks/useCart';
 
 
 interface Category {
@@ -26,6 +27,7 @@ export default function Navbar({
   categories = [],
 }: NavbarProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { data: cart, error } = useCart();
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -45,7 +47,7 @@ export default function Navbar({
             <Menu className="w-6 h-6" />
           </button>
 
-          <ProfileActions isAuthenticated={isAuthenticated} />
+          <ProfileActions isAuthenticated={isAuthenticated} cartCount={cart?.totalItemsCount ??0} />
         </div>
 
         {/* Center */}
