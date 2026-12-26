@@ -1,4 +1,6 @@
 'use client';
+
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { Address, CurrentUser } from '../profile.types';
 import AddressesTab from './AddressesTab';
@@ -10,6 +12,7 @@ import Sidebar, { Tab } from './Sidebar';
 // import Sidebar, { type Tab } from './Sidebar';
 
 export default function ProfileView() {
+  const t = useTranslations("Profile");
   const [tab, setTab] = useState<Tab>('settings');
   const { data: user } = useMe();
   const { data: addresses, isError, refetch } = useAddresses();
@@ -24,8 +27,8 @@ export default function ProfileView() {
         {/* {tab === 'orders' && <OrdersTab />} */}
         {tab === 'address' &&
           (addresses ? <AddressesTab userId={user.id} addresses={addresses} />
-            : isError ? <button onClick={() => refetch()}>Try again</button>
-            : <p>Loading...</p>)}
+            : isError ? <button onClick={() => refetch()}>{t("tryAgain")}</button>
+            : <p>{t("loading")}</p>)}
         {tab === 'settings' && <SettingsTab user={user} />}
       </main>
     </div>

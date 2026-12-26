@@ -1,14 +1,14 @@
 // product-actions.ts
 import api from '../../../../axios/apiClient';
 import { ProductDetails } from '../../../productDetails/product.types';
-import type { AdminProductDetails, CreateProductBody } from '../products.types';
+import type { AdminProductDetails, UpdateProductRequest } from '../products.types';
 
 const url = (id: string) => `admin/products/${id}`;
 
 export const getAdminProductApi = async (id: string, signal?: AbortSignal) =>
   (await api.get<AdminProductDetails & { isActive: boolean }>(url(id), { signal })).data;
 
-export const updateProductApi = (id: string, body: CreateProductBody) => api.put(url(id), body);
+export const updateProductApi = (id: string, body: UpdateProductRequest) => api.put(url(id), body);
 export const deleteProductApi = (id: string) => api.delete(url(id));
 export const setPublicationApi = (id: string, isActive: boolean) => api.put(`${url(id)}/publication`, { isActive });
 export const updateStockApi = (id: string, variantId: string, stockQuantity: number) =>

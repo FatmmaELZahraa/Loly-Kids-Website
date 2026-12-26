@@ -7,6 +7,7 @@ import { setFormErrors } from '../../../../lib/set-form-errors';
 import { updateCategoryApi } from '../api/update-category';
 import type { UpdateCategoryValues } from '../schemas/category';
 import { categoryKeys } from '../utils/categories.keys';
+import { toUpdateCategoryBody } from '../utils/to-body';
 
 export const useUpdateCategory = (
   setError: UseFormSetError<UpdateCategoryValues>
@@ -14,12 +15,13 @@ export const useUpdateCategory = (
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: updateCategoryApi,
+    mutationFn: ({ id, values }: { id: string; values: UpdateCategoryValues }) =>
+      updateCategoryApi({ id, body: toUpdateCategoryBody(values) }),
     meta: { inlineError: true },
     onSuccess: () => {
       toast.success('Category updated');
       return queryClient.invalidateQueries({ queryKey: categoryKeys.all });
     },
-    onError: (error, { body }) => setFormErrors(error, body, setError),
+    onError: (error, { values }) => setFormErrors(error, values, setError),
   });
 };

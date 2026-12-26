@@ -14,9 +14,9 @@ export default function ProductsView({ products, categories, ageRanges, filters,
   const { setFilter,setFilters } = useProductFilters();
 
   return (
-    <main className="max-w-7xl mx-auto w-full px-4 md:px-6 py-10 flex flex-col lg:flex-row gap-8" dir="ltr">
+    <main className="max-w-7xl mx-auto w-full px-4 md:px-6 py-10 flex flex-col lg:flex-row gap-8">
       <aside className="w-full lg:w-64 shrink-0">
-        <div className="sticky top-28 space-y-8 text-left">
+        <div className="sticky top-28 space-y-8 text-start">
           <PriceFilter
           key={`${filters.minPrice}-${filters.maxPrice}-${highestPrice}`}
           highestPrice={highestPrice}

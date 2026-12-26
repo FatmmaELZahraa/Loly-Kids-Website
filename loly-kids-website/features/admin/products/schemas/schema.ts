@@ -7,8 +7,11 @@ const num = z.number({ error: 'Enter a number' });
 export const productSchema = (categories: AdminCategory[]) =>
   z
     .object({
-      name: z.string().trim().min(1, 'Name is required'),
-      description: z.string(),
+      sourceLanguage: z.enum(['ar', 'en']),
+      nameEn: z.string().trim().nullable(),
+      nameAr: z.string().trim().nullable(),
+      descriptionEn: z.string().trim().nullable(),
+      descriptionAr: z.string().trim().nullable(),
       isActive: z.boolean(),
       primaryCategoryId: z.string().min(1, 'Select a category'),
       categoryIds: z.array(z.string()),
@@ -34,6 +37,13 @@ export const productSchema = (categories: AdminCategory[]) =>
     .superRefine((v, ctx) => {
       const add = (path: (string | number)[], message: string) =>
         ctx.addIssue({ code: 'custom', path, message });
+
+      if (v.sourceLanguage === 'ar' && !v.nameAr?.trim()) {
+        add(['nameAr'], 'Name is required');
+      }
+      if (v.sourceLanguage === 'en' && !v.nameEn?.trim()) {
+        add(['nameEn'], 'Name is required');
+      }
 
       if (v.isDepositRequired && v.depositPrice === null) add(['depositPrice'], 'Deposit price is required');
 

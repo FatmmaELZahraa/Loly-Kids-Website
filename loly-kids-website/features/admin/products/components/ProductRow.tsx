@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import Image from 'next/image';
 import {
@@ -30,6 +32,8 @@ export default function ProductRow({
   product,
   onEdit,
 }: ProductRowProps) {
+  const t = useTranslations("AdminProducts");
+  const en=useLocale()==="en"
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const remove = useDeleteProduct();
@@ -55,7 +59,7 @@ export default function ProductRow({
           {product.primaryImageCardUrl ? (
             <Image
               src={mediaUrl(product.primaryImageCardUrl)}
-              alt={product.name}
+              alt={en?product.nameEn : product.nameAr}
               fill
               sizes="96px"
               className="object-cover"
@@ -67,23 +71,22 @@ export default function ProductRow({
 
         <div className="flex-1">
           <h3 className="font-bold text-gray-800">
-            {product.name}
+            {en?product.nameEn : product.nameAr}
           </h3>
 
           <p className="text-sm text-loly-sky font-bold">
-            {product.basePrice} EGP
-          </p>
+            {product.basePrice} {t("egp")}</p>
 
           <p className="text-sm text-gray-500">
-            {product.variantCount} variants · {product.totalStock} in stock
-            {!product.isActive && ' · Inactive'}
+            {product.variantCount} {t("variants2")} · {product.totalStock} {t("inStock")}
+            {!product.isActive && ` · ${t("inactive")}`}
           </p>
         </div>
 
         <div className="flex gap-2">
           <button
             type="button"
-            aria-label="Edit"
+            aria-label={t("edit")}
             onClick={onEdit}
             className="p-3 text-gray-400 hover:text-loly-rose"
           >
@@ -92,7 +95,7 @@ export default function ProductRow({
 
           <button
             type="button"
-            aria-label="Delete"
+            aria-label={t("delete")}
             onClick={() => setIsDeleteDialogOpen(true)}
             className="p-3 text-gray-400 hover:text-red-500"
           >
@@ -108,13 +111,11 @@ export default function ProductRow({
         maxWidth="xs"
       >
         <DialogTitle className="font-bold">
-          Delete Product
-        </DialogTitle>
+          {t("deleteProduct")}</DialogTitle>
 
         <DialogContent>
           <DialogContentText>
-            Are you sure you want to delete "{product.name}"?
-            This action cannot be undone.
+            {t("confirmDelete", { name: product.name })}
           </DialogContentText>
         </DialogContent>
 
@@ -124,8 +125,7 @@ export default function ProductRow({
             disabled={remove.isPending}
             color="inherit"
           >
-            Cancel
-          </Button>
+            {t("cancel")}</Button>
 
           <Button
             onClick={handleDelete}
@@ -133,7 +133,7 @@ export default function ProductRow({
             color="error"
             variant="contained"
           >
-            {remove.isPending ? 'Deleting...' : 'Delete'}
+            {remove.isPending ? t("deleting") : t("delete")}
           </Button>
         </DialogActions>
       </Dialog>

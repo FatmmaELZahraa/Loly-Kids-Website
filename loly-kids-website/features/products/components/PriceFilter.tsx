@@ -1,6 +1,8 @@
 
 'use client';
 
+
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { PRICE_MIN, PRICE_STEP } from '../utils/filters';
 
@@ -23,6 +25,7 @@ export default function PriceFilter({
   max,
   onChange,
 }: Props) {
+  const t = useTranslations("Products");
   // Don't force the minimum limit to PRICE_STEP
   const step = highestPrice < PRICE_STEP ? 1 : PRICE_STEP;
 
@@ -56,8 +59,7 @@ export default function PriceFilter({
   return (
     <div className="pt-6 border-t border-gray-100">
       <h3 className="text-lg font-bold text-gray-800 mb-4 font-serif">
-        Price
-      </h3>
+        {t("price")}</h3>
 
       <div className="relative h-4">
         <div className="absolute top-1/2 h-1 w-full -translate-y-1/2 rounded bg-gray-200" />
@@ -65,7 +67,7 @@ export default function PriceFilter({
         {/* Minimum price */}
         <input
           type="range"
-          aria-label="Minimum price"
+          aria-label={t("minimumPrice")}
           min={PRICE_MIN}
           max={limit}
           step={step}
@@ -84,7 +86,7 @@ export default function PriceFilter({
         {/* Maximum price */}
         <input
           type="range"
-          aria-label="Maximum price"
+          aria-label={t("maximumPrice")}
           min={PRICE_MIN}
           max={limit}
           step={step}
@@ -102,8 +104,8 @@ export default function PriceFilter({
       </div>
 
       <div className="mt-3 flex justify-between text-sm text-gray-600">
-        <span>{low} EGP</span>
-        <span>{high} EGP</span>
+        <span>{low} {t("egp")}</span>
+        <span>{high} {t("egp")}</span>
       </div>
     </div>
   );

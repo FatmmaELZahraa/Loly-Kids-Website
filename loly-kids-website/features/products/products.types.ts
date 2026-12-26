@@ -1,9 +1,10 @@
 import { PublicAgeRange } from "../ageRangesCustomer/getAgeRanges.types";
 import { Category } from "../categories/categories.types";
 import { ProductFilters } from "./utils/filters";
+import type { MultilingualProductFields } from '../productDetails/product.types';
 
 // features/products/products.types.ts
-export interface Product {
+export interface Product extends Partial<MultilingualProductFields> {
   id: string;
   primaryCategoryId: string;
   name: string;

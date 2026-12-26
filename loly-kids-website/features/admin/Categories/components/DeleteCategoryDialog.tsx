@@ -1,10 +1,12 @@
 'use client';
 
-import type { Category } from '../categories.types';
+
+import { useTranslations } from 'next-intl';
+import type { AdminCategory } from '../categories.types';
 import { useDeleteCategory } from '../hooks/useDeleteCategory';
 
 type DeleteCategoryDialogProps = {
-  category: Category;
+  category: AdminCategory;
   onClose: () => void;
 };
 
@@ -12,6 +14,7 @@ export default function DeleteCategoryDialog({
   category,
   onClose,
 }: DeleteCategoryDialogProps) {
+  const t = useTranslations("AdminCategories");
   const mutation = useDeleteCategory();
 
   async function handleDelete() {
@@ -40,10 +43,9 @@ export default function DeleteCategoryDialog({
           id="delete-category-title"
           className="font-serif text-xl font-bold text-gray-800"
         >
-          Delete category?
-        </h2>
+          {t("confirmDeleteTitle")}</h2>
         <p className="mt-2 text-sm leading-6 text-gray-500">
-          This will permanently delete{' '}
+          {t("thisWillPermanentlyDelete")}{' '}
           <strong className="text-gray-700">{category.name}</strong>.
         </p>
 
@@ -54,15 +56,14 @@ export default function DeleteCategoryDialog({
             disabled={mutation.isPending}
             className="flex-1 rounded-xl border border-gray-100 bg-white py-3 font-bold text-gray-500 hover:bg-gray-50 disabled:opacity-60"
           >
-            Cancel
-          </button>
+            {t("cancel")}</button>
           <button
             type="button"
             onClick={() => void handleDelete()}
             disabled={mutation.isPending}
             className="flex-1 rounded-xl bg-red-500 py-3 font-bold text-white hover:bg-red-600 disabled:opacity-60"
           >
-            {mutation.isPending ? 'Deleting…' : 'Delete category'}
+            {mutation.isPending ? t("deleting") : t("deleteCategory")}
           </button>
         </div>
       </section>

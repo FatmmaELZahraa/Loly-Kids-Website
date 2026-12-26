@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {
   Dialog,
@@ -22,6 +24,7 @@ export default function DeleteAddressDialog({
   open,
   onClose,
 }: DeleteAddressDialogProps) {
+  const t = useTranslations("Profile");
   const remove = useDeleteAddress();
 
   const handleDelete = () => {
@@ -41,19 +44,16 @@ export default function DeleteAddressDialog({
       maxWidth="xs"
       fullWidth
     >
-      <DialogTitle>Delete Address</DialogTitle>
+      <DialogTitle>{t("deleteAddress2")}</DialogTitle>
 
       <DialogContent>
         <DialogContentText>
-          Are you sure you want to delete this address?
-          This action cannot be undone.
-        </DialogContentText>
+          {t("confirmDeleteAddress")}</DialogContentText>
       </DialogContent>
 
       <DialogActions>
         <Button onClick={onClose} disabled={remove.isPending}>
-          Cancel
-        </Button>
+          {t("cancel")}</Button>
 
         <Button
           onClick={handleDelete}
@@ -61,7 +61,7 @@ export default function DeleteAddressDialog({
           variant="contained"
           disabled={remove.isPending}
         >
-          {remove.isPending ? 'Deleting...' : 'Delete'}
+          {remove.isPending ? t("deleting") : t("delete")}
         </Button>
       </DialogActions>
     </Dialog>

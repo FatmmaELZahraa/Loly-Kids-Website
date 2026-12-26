@@ -1,7 +1,7 @@
 // hooks/usePlaceOrder.ts
 'use client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '../../../i18n/navigation';
 import type { UseFormSetError } from 'react-hook-form';
 import { toast } from 'sonner';
 

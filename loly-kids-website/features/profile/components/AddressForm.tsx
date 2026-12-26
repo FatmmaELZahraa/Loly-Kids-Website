@@ -1,5 +1,7 @@
+
 // components/AddressForm.tsx
 'use client';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCreateAddress } from '../hooks/useCreateAddress';
@@ -7,8 +9,11 @@ import { useUpdateAddress } from '../hooks/useUpdateAddress';
 import type { Address } from '../profile.types';
 import TextField from './TextField';
 import { addressSchema, AddressValues } from '../schemas/addressSchema';
+import { translateMessage } from "../../../i18n/translate-message";
+
 
 export default function AddressForm({ userId, address, onDone }: { userId: string; address?: Address; onDone: () => void }) {
+  const t = useTranslations("Profile");
   const { register, handleSubmit, setError, formState: { errors } } = useForm<AddressValues>({
     resolver: zodResolver(addressSchema),
     defaultValues: address ?? { governorate: '', district: '', street: '', whatsAppPhone: '', isDefault: false },
@@ -24,15 +29,15 @@ export default function AddressForm({ userId, address, onDone }: { userId: strin
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3 border rounded-2xl p-4">
-      <TextField label="Governorate" error={errors.governorate?.message} {...register('governorate')} />
-      <TextField label="District" error={errors.district?.message} {...register('district')} />
-      <TextField label="Street" error={errors.street?.message} {...register('street')} />
-      <TextField label="WhatsApp Phone" type="tel" error={errors.whatsAppPhone?.message} {...register('whatsAppPhone')} />
-      <label className="flex gap-2 text-sm"><input type="checkbox" {...register('isDefault')} /> Default address</label>
-      {errors.root && <p className="text-sm text-red-500">{errors.root.message}</p>}
+      <TextField label={t("governorate")} error={errors.governorate?.message && (translateMessage(errors.governorate.message ?? '', "Profile", t))} {...register('governorate')} />
+      <TextField label={t("district")} error={errors.district?.message && (translateMessage(errors.district.message ?? '', "Profile", t))} {...register('district')} />
+      <TextField label={t("street")} error={errors.street?.message && (translateMessage(errors.street.message ?? '', "Profile", t))} {...register('street')} />
+      <TextField label={t("whatsappPhone")} type="tel" error={errors.whatsAppPhone?.message && (translateMessage(errors.whatsAppPhone.message ?? '', "Profile", t))} {...register('whatsAppPhone')} />
+      <label className="flex gap-2 text-sm"><input type="checkbox" {...register('isDefault')} /> {t("defaultAddress")}</label>
+      {errors.root && <p className="text-sm text-red-500">{translateMessage(errors.root.message ?? '', "Profile", t)}</p>}
       <div className="flex gap-3">
-        <button disabled={create.isPending || update.isPending} className="bg-loly-sky text-white px-6 py-2 rounded-full font-bold disabled:opacity-60">Save</button>
-        <button type="button" onClick={onDone}>Cancel</button>
+        <button disabled={create.isPending || update.isPending} className="bg-loly-sky text-white px-6 py-2 rounded-full font-bold disabled:opacity-60">{t("save")}</button>
+        <button type="button" onClick={onDone}>{t("cancel")}</button>
       </div>
     </form>
   );

@@ -2,14 +2,16 @@
 'use client';
 import { useController, type Control } from 'react-hook-form';
 import type { ProductValues } from '../schemas/schema';
+import { useLocale } from 'next-intl';
 
 export default function CheckboxGroup({ control, name, label, options }: {
   control: Control<ProductValues>;
   name: 'categoryIds' | 'ageRangeIds';
   label: string;
-  options: { id: string; name: string }[];
+  options: { id: string; name: string,nameEn?:string | null,nameAr?:string | null }[];
 }) {
   const { field } = useController({ control, name });
+   const en=useLocale()==="en"
 
   return (
     <fieldset>
@@ -24,7 +26,7 @@ export default function CheckboxGroup({ control, name, label, options }: {
                 field.onChange(e.target.checked ? [...field.value, o.id] : field.value.filter((id) => id !== o.id))
               }
             />
-            {o.name}
+             {en?o.nameEn ?? o.name : o.nameAr ?? o.name}
           </label>
         ))}
       </div>

@@ -1,9 +1,14 @@
 "use client";
 
+
+import { useTranslations } from 'next-intl';
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
+import { Link } from '../i18n/navigation';
+import LanguageSwitcher from './LanguageSwitcher';
 import { CurrentUser } from "../features/profile/profile.types";
+import { translateMessage } from "../i18n/translate-message";
+
 
 
 
@@ -57,6 +62,7 @@ const adminLinks = [
 ];
 
 export default function AdminNavbar({ admin }: AdminNavbarProps) {
+  const t = useTranslations("AdminNavbar");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
    console.log("admin",admin.role)
@@ -70,7 +76,10 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
       <div className="bg-loly-pink text-loly-rose px-4 md:px-6 py-2 text-[10px] md:text-sm flex justify-between items-center">
         <span className="font-serif italic">Loly Kids Store</span>
 
-        <span className="font-bold font-serif">{admin.role}</span>
+        <div className="flex items-center gap-4">
+          <span className="font-bold font-serif">{admin.role}</span>
+          <LanguageSwitcher />
+        </div>
       </div>
 
       {/* Main Header */}
@@ -78,6 +87,7 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsMobileMenuOpen(true)}
+            aria-label={t('openMenu')}
             className="md:hidden p-2 text-loly-sky hover:bg-gray-50 rounded-full"
           >
             <Menu className="w-6 h-6" />
@@ -92,7 +102,7 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
                 key={link.href}
                 className="hover:text-loly-sky transition-colors font-serif"
               >
-                <Link href={link.href}>{link.name}</Link>
+                <Link href={link.href}>{translateMessage(link.name, "AdminNavbar", t)}</Link>
               </li>
             ))}
           </ul>
@@ -107,22 +117,20 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
             onClick={() => setIsMobileMenuOpen(false)}
           />
 
-          <div className="absolute top-0 left-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300 text-left">
+          <div className="absolute top-0 start-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300 text-start">
             <div className="p-5 flex justify-between items-center">
               <span className="font-serif italic font-bold text-loly-rose text-lg">
-                Admin Menu
-              </span>
+                {t("adminMenu")}</span>
 
-              <button onClick={() => setIsMobileMenuOpen(false)}>
+              <button onClick={() => setIsMobileMenuOpen(false)} aria-label={t('closeMenu')}>
                 <X className="w-6 h-6 text-gray-400" />
               </button>
             </div>
 
-            <div className="p-5 flex-1 overflow-y-auto text-left">
+            <div className="p-5 flex-1 overflow-y-auto text-start">
               <div className="mb-6 p-4 bg-gray-50 rounded-2xl border border-loly-sky/20">
                 <p className="text-[10px] uppercase font-bold text-loly-sky">
-                  Logged in as
-                </p>
+                  {t("loggedInAs")}</p>
                 <p className="text-sm font-bold text-gray-800">
                   {admin.fullName} ({admin.role})
                 </p>
@@ -136,7 +144,7 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="block font-serif text-loly-rose"
                     >
-                      {link.mobileName}
+                      {translateMessage(link.mobileName, "AdminNavbar", t)}
                     </Link>
                   </li>
                 ))}
@@ -145,8 +153,7 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
 
             <div className="p-5 bg-gray-50 text-center">
               <p className="text-[10px] text-gray-400 italic">
-                Loly Kids Store Dashboard 2026
-              </p>
+                {t("lolyKidsStoreDashboard2026")}</p>
             </div>
           </div>
         </div>

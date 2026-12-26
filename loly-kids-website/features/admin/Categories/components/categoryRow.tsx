@@ -1,3 +1,5 @@
+
+import { useLocale, useTranslations } from 'next-intl';
 import { Pencil, Trash2 } from "lucide-react";
 import { AdminCategory } from "../categories.types";
 
@@ -12,6 +14,8 @@ export function CategoryRow({
   onEdit: (category: AdminCategory) => void;
   onDelete: (category: AdminCategory) => void;
 }) {
+   const en=useLocale()==="en"
+  const t = useTranslations("AdminCategories");
   const parentName = category.parentCategoryId
     ? allCategories.find((item) => item.id === category.parentCategoryId)?.name ??
       'Unknown category'
@@ -19,16 +23,18 @@ export function CategoryRow({
 
   return (
     <tr className="transition-colors hover:bg-loly-pink/5">
-      <td className="px-5 py-5 font-bold text-gray-800">{category.name}</td>
+      <td className="px-5 py-5 font-bold text-gray-800">
+      {en?category.nameEn : category.nameAr}
+      </td>
       <td className="px-5 py-5 font-mono text-sm text-gray-600">
         {category.slug}
       </td>
       <td className="px-5 py-5 text-sm text-gray-600">{parentName}</td>
       <td className="px-5 py-5 text-sm text-gray-600">
-        {category.requiresSize ? 'Yes' : 'No'}
+        {category.requiresSize ? t("yes") : t("no")}
       </td>
       <td className="px-5 py-5 text-sm text-gray-600">
-        {category.requiresColor ? 'Yes' : 'No'}
+        {category.requiresColor ? t("yes") : t("no")}
       </td>
       <td className="px-5 py-5">
         <span
@@ -38,7 +44,7 @@ export function CategoryRow({
               : 'bg-gray-100 text-gray-500'
           }`}
         >
-          {category.isActive ? 'Active' : 'Inactive'}
+          {category.isActive ? t("active") : t("inactive")}
         </span>
       </td>
       <td className="px-5 py-5">
@@ -46,7 +52,7 @@ export function CategoryRow({
           <button
             type="button"
             onClick={() => onEdit(category)}
-            aria-label={`Edit ${category.name}`}
+            aria-label={t("edit", { name: category.name })}
             className="rounded-xl bg-gray-50 p-2.5 text-gray-400 hover:bg-loly-sky/10 hover:text-loly-sky"
           >
             <Pencil size={16} />
@@ -54,7 +60,7 @@ export function CategoryRow({
           <button
             type="button"
             onClick={() => onDelete(category)}
-            aria-label={`Delete ${category.name}`}
+            aria-label={t("delete", { name: category.name })}
             className="rounded-xl bg-gray-50 p-2.5 text-gray-400 hover:bg-red-50 hover:text-red-500"
           >
             <Trash2 size={16} />

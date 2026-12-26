@@ -1,7 +1,7 @@
-import { ProductImage } from "../../productDetails/product.types";
+import type { MultilingualProductFields, ProductImage, ProductLanguage } from "../../productDetails/product.types";
 
 // features/admin/products/products.types.ts
-export interface AdminProduct {
+export interface AdminProduct extends Partial<MultilingualProductFields> {
   id: string;
   primaryCategoryId: string;
   name: string;
@@ -10,6 +10,8 @@ export interface AdminProduct {
   variantCount: number;
   totalStock: number;
   primaryImageCardUrl?: string | null;
+  nameAr:string;
+  nameEn:string;
 }
 
 export interface AdminProductsResponse {
@@ -20,9 +22,14 @@ export interface AdminProductsResponse {
 }
 
 export interface CreateProductBody {
-  primaryCategoryId: string;
+  sourceLanguage: ProductLanguage;
   name: string;
   description: string | null;
+  nameEn?: string | null;
+  nameAr?: string | null;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
+  primaryCategoryId: string;
   basePrice: number;
   isDepositRequired: boolean;
   depositPrice: number | null;
@@ -38,6 +45,9 @@ export interface CreateProductBody {
     stockQuantity: number; 
     priceDelta: number }[];
 }
+
+export type CreateProductRequest = CreateProductBody;
+export type UpdateProductRequest = CreateProductBody;
 export interface AdminProductVariant {
   id: string;
   sku: string;
@@ -60,7 +70,7 @@ export interface AdminProductVideo {
   createdAt: string;
 }
 
-export interface AdminProductDetails {
+export interface AdminProductDetails extends MultilingualProductFields {
   id: string;
   name: string;
   description: string | null;

@@ -1,4 +1,6 @@
 'use client';
+
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { FaTrashAlt, FaPlus, FaMinus } from 'react-icons/fa';
 import type { CartItem } from '../cart.types';
@@ -7,6 +9,7 @@ import { useUpdateCartItem } from '../hooks/useUpdateCartItem';
 import { mediaUrl } from '../../productDetails/utils/media-url';
 
 export default function CartItemRow({ item }: { item: CartItem }) {
+  const t = useTranslations("Cart");
   const update = useUpdateCartItem();
   const remove = useRemoveCartItem();
   const busy = update.isPending || remove.isPending;
@@ -21,10 +24,10 @@ export default function CartItemRow({ item }: { item: CartItem }) {
         )}
       </div>
 
-      <div className="flex-1 text-left">
+      <div className="flex-1 text-start">
         <div className="flex justify-between items-start mb-2">
           <h3 className="font-bold text-gray-800 text-lg md:text-xl font-serif">{item.name}</h3>
-          <button type="button" aria-label="Remove item" disabled={busy} onClick={() => remove.mutate(item.id)}
+          <button type="button" aria-label={t("removeItem")} disabled={busy} onClick={() => remove.mutate(item.id)}
             className="text-gray-400 hover:text-red-500 transition-colors p-2 disabled:opacity-40">
             <FaTrashAlt />
           </button>
@@ -33,22 +36,22 @@ export default function CartItemRow({ item }: { item: CartItem }) {
           {[item.size, item.color].filter(Boolean).join(' · ')}
         </p>
         <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${inStock ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
-          {inStock ? 'In Stock' : 'Out of Stock'}
+          {inStock ? t("inStock") : t("outOfStock")}
         </span>
-        {item.issues.length > 0 && <p className="mt-2 text-xs text-red-500">This item needs your attention</p>}
+        {item.issues.length > 0 && <p className="mt-2 text-xs text-red-500">{t("thisItemNeedsYourAttention")}</p>}
       </div>
 
       <div className="flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-6 w-full sm:w-32">
-        <p className="font-bold text-loly-sky text-lg whitespace-nowrap">{item.payableTotal} EGP</p>
+        <p className="font-bold text-loly-sky text-lg whitespace-nowrap">{item.payableTotal} {t("egp")}</p>
 
         <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-full px-3 py-1">
-          <button type="button" aria-label="Decrease quantity" disabled={busy || item.quantity <= 1}
+          <button type="button" aria-label={t("decreaseQuantity")} disabled={busy || item.quantity <= 1}
             onClick={() => setQuantity(item.quantity - 1)}
             className="text-gray-400 hover:text-loly-rose transition-colors disabled:opacity-40">
             <FaMinus size={10} />
           </button>
           <span className="font-bold text-gray-700 min-w-[20px] text-center">{item.quantity}</span>
-          <button type="button" aria-label="Increase quantity" disabled={busy || item.quantity >= item.availableStock}
+          <button type="button" aria-label={t("increaseQuantity")} disabled={busy || item.quantity >= item.availableStock}
             onClick={() => setQuantity(item.quantity + 1)}
             className="text-gray-400 hover:text-loly-sky transition-colors disabled:opacity-40">
             <FaPlus size={10} />

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
 import TopBar from './Navbar/TopBar';
@@ -26,6 +28,7 @@ export default function Navbar({
   isAuthenticated = false,
   categories = [],
 }: NavbarProps) {
+  const t = useTranslations("Navbar");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { data: cart, error } = useCart();
 
@@ -42,7 +45,7 @@ export default function Navbar({
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="md:hidden p-2 text-loly-sky"
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
           >
             <Menu className="w-6 h-6" />
           </button>

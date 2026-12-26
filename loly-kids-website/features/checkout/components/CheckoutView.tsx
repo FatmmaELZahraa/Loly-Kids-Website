@@ -1,8 +1,10 @@
+
 // components/CheckoutView.tsx
 'use client';
+import { useTranslations } from 'next-intl';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import Link from 'next/link';
+import { Link } from '../../../i18n/navigation';
 import { useForm, useWatch } from 'react-hook-form';
 import { FaFileInvoiceDollar, FaTruck } from 'react-icons/fa';
 import { useCart } from '../../cart/hooks/useCart';
@@ -24,8 +26,11 @@ import OrderItems from './OrderItems';
 import { toError } from '../../../lib/errors';
 import { Dialog, DialogContent } from '@mui/material';
 import AddressForm from '../../profile/components/AddressForm';
+import { translateMessage } from "../../../i18n/translate-message";
+
 
 export default function CheckoutView() {
+  const t = useTranslations("Checkout");
   const { data: cart } = useCart();
   const { data: user, isPending: loadingUser } = useMe();
   const { data: methods = [] } = usePaymentMethods();
@@ -38,8 +43,8 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
     enabled: !!user,
   });
 
-  const needsNotice = !!cart?.requiresCustomDelivery;
-  const schema = checkoutSchema(isGuest, needsNotice);
+ 
+  const schema = checkoutSchema(isGuest, true);
   
 
   const { register, control, handleSubmit, setValue, setError, getValues, formState: { errors } } =
@@ -69,10 +74,11 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
     !loadingUser && !!paymentMethodId &&
     (isGuest ? schema.safeParse({ ...values, deliveryNoticeAcknowledged: true }).success : !!addressId);
   const preview = useCheckoutPreview(ready ? toBody(values) : null, cart ? JSON.stringify(cart.items.map((i) => [i.id, i.quantity,i.payableTotal])) : '');
-  if (order.isSuccess) return <p className="p-10 text-center">Redirecting...</p>;
-  if (!cart || loadingUser) return <p className="p-10 text-center">Loading...</p>;
+   const needsNotice = !!cart?.requiresCustomDelivery || !!preview.data?.data.deliveryNotice;
+  if (order.isSuccess) return <p className="p-10 text-center">{t("redirecting")}</p>;
+  if (!cart || loadingUser) return <p className="p-10 text-center">{t("loading")}</p>;
   if (!cart.items.length)
-    return <p className="p-10 text-center">Your cart is empty. <Link href="/clothes" className="underline">Start shopping</Link></p>;
+    return <p className="p-10 text-center">{t("yourCartIsEmpty")}<Link href="/clothes" className="underline">{t("startShopping")}</Link></p>;
 
   const onSubmit = handleSubmit((v) =>
     order.mutate({ ...toBody(v), deliveryNoticeAcknowledged: v.deliveryNoticeAcknowledged })
@@ -85,12 +91,11 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
   setKnownIds(null);
 };
   return (
-    <main className="max-w-5xl mx-auto w-full px-4 md:px-6 py-10 md:py-16" dir="ltr">
+    <main className="max-w-5xl mx-auto w-full px-4 md:px-6 py-10 md:py-16">
       <form onSubmit={onSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <section className="space-y-8">
           <h2 className="text-2xl font-bold text-gray-800 font-serif italic flex items-center gap-3">
-            <FaTruck className="text-loly-sky" /> Shipping Information
-          </h2>
+            <FaTruck className="text-loly-sky" /> {t("shippingInformation")}</h2>
           {isGuest
             ? <GuestFields register={register} errors={errors} />
             : <AddressSelector
@@ -102,22 +107,20 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
         </section>
 
         <section className="bg-gray-50 rounded-[3rem] p-8 md:p-10">
-            <h2 className="text-2xl font-bold mb-4 font-serif">Your Order</h2>
+            <h2 className="text-2xl font-bold mb-4 font-serif">{t("yourOrder")}</h2>
             <OrderItems items={cart.items} />
           <h2 className="text-2xl font-bold text-gray-800 font-serif italic mb-8 flex items-center gap-3">
-            <FaFileInvoiceDollar className="text-loly-rose" /> Payment Method
-          </h2>
+            <FaFileInvoiceDollar className="text-loly-rose" /> {t("paymentMethod")}</h2>
           <PaymentMethods methods={methods} selected={paymentMethodId} onSelect={(id) => setValue('paymentMethodId', id)} />
-          {errors.paymentMethodId && <p className="text-sm text-red-500">{errors.paymentMethodId.message}</p>}
+          {errors.paymentMethodId && <p className="text-sm text-red-500">{translateMessage(errors.paymentMethodId.message ?? '', "Checkout", t)}</p>}
 
           {needsNotice && (
-            <label className="mt-6 flex gap-2 text-sm text-left">
+            <label className="mt-6 flex gap-2 text-sm text-start">
               <input type="checkbox" {...register('deliveryNoticeAcknowledged')} />
-              I understand that this order requires custom delivery.
-            </label>
+              {t("acknowledgeCustomDelivery")}</label>
           )}
-          {errors.deliveryNoticeAcknowledged && <p className="text-sm text-red-500">{errors.deliveryNoticeAcknowledged.message}</p>}
-          {errors.root && <p className="mt-4 text-sm text-red-500">{errors.root.message}</p>}
+          {errors.deliveryNoticeAcknowledged && <p className="text-sm text-red-500">{translateMessage(errors.deliveryNoticeAcknowledged.message ?? '', "Checkout", t)}</p>}
+          {errors.root && <p className="mt-4 text-sm text-red-500">{translateMessage(errors.root.message ?? '', "Checkout", t)}</p>}
 
          {preview.data?.data.deliveryNotice && (
             <p className="mt-4 text-sm text-orange-600">{preview.data?.data.deliveryNotice}</p>
