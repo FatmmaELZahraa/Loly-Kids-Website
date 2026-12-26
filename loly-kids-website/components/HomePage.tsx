@@ -5,11 +5,13 @@ import Image from 'next/image';
 import { Link } from '../i18n/navigation';
 
 import { useState } from "react";
+import type { ProductsResponse } from '../features/products/products.types';
+import { GamesSection, NewArrivalsSection } from './home/HomeProductSections';
 
-import { FaStar, FaArrowRight, FaPlus, FaMinus, FaChevronLeft, FaChevronRight, FaQuoteLeft,FaShoppingCart } from 'react-icons/fa';
+import { FaStar, FaArrowRight, FaPlus, FaMinus, FaQuoteLeft,FaShoppingCart } from 'react-icons/fa';
 
 
-export const HomePage=()=>{
+export const HomePage=({ arrivals, arrivalsError, games, gamesError }: { arrivals: ProductsResponse | null; arrivalsError: boolean; games: ProductsResponse | null; gamesError: boolean })=>{
   const t = useTranslations("HomePage");
       const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -54,108 +56,10 @@ export const HomePage=()=>{
           </div>
         </section>
 
-        {/* 2 New Arrivals */}
-        <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
-             <div>
-                <p className="text-loly-sky font-bold uppercase tracking-widest text-10px md:text-xs mb-1 md:mb-2">{t("freshCollection")}</p>
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">{t("newArrivals")}</h2>
-             </div>
-             <div className="flex gap-2">
-                <button className="p-2.5 md:p-3 border rounded-full hover:bg-loly-pink hover:text-white transition-all"><FaChevronLeft size={14}/></button>
-                <button className="p-2.5 md:p-3 border rounded-full hover:bg-loly-pink hover:text-white transition-all"><FaChevronRight size={14}/></button>
-             </div>
-          </div>
-          {/* Responsive Grid: 2 cols on mobile, 4 on desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
-             {[1, 2, 3, 4].map((i) => (
-               <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-40px aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <Image
-                        src="/full-shot-kids-posing-together.jpg"
-                        alt={t("product")}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        width={400}
-                        height={500}
-                     />
-                     <div className="absolute top-2 start-2 md:top-4 md:start-4 bg-white px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] font-bold shadow-sm uppercase tracking-tight">{t("new")}</div>
-                  </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 font-serif">Summer Cotton Set</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
-               </div>
-             ))}
-          </div>
-        </section>
-        {/* 1 Show */}
-          <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
-             <div>
-                <p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">{t("toysCollection")}</p>
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif ">{t("trendyVariatey")}</h2>
-             </div>
-          <div className="flex gap-2">
-            <Link href="/clothes">
-  <button className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">
-    {t("discoverAll")}<FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-  </button>
-</Link>
-</div>
-          </div>
-          {/* Responsive Grid: 2 cols on mobile, 4 on desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
-             {[1, 2, 3, 4].map((i) => (
-               <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <Image
-                        src="/cute-plush-toys-arrangement.jpg"
-                        alt={t("product")}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        width={400}
-                        height={500}
-                     />
-                  </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1 font-serif">Dobby Bears</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
-               </div>
-             ))}
-          </div>
-        </section>
-   {/* 2 Show */}
-          <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
-             <div>
-                <p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">{t("toysCollection")}</p>
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 font-serif italic">{t("trendyVariatey")}</h2>
-             </div>
-          <div className="flex gap-2">
-            <Link href="/clothes">
-  <button className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">
-    {t("discoverAll")}<FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
-  </button>
-  </Link>
-</div>
-          </div>
-          {/* Responsive Grid: 2 cols on mobile, 4 on desktop */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-10">
-             {[1, 2, 3, 4].map((i) => (
-               <div key={i} className="group cursor-pointer">
-                  <div className="bg-gray-50 rounded-2xl md:rounded-[40px] aspect-4/5 mb-3 md:mb-4 overflow-hidden relative border border-gray-100">
-                     <Image
-                        src="/preparing-baby-essentials.jpg"
-                        alt={t("product")}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        width={400}
-                        height={500}
-                     />
-                  </div>
-                  <h3 className="font-bold text-loly-sky text-xs md:text-base hover:text-loly-rose transition-colors line-clamp-1  font-serif">Dobby Bears</h3>
-                  <p className="text-loly-rose font-bold text-xs md:text-sm font-serif">450 EGP</p>
-               </div>
-             ))}
-          </div>
-        </section>
+        <NewArrivalsSection products={arrivals} error={arrivalsError} />
+        <GamesSection products={games} error={gamesError} />
         {/* 3. Top Seller Products */}
-        <section className="py-16 md:py-20 bg-white px-4 md:px-6">
+        {/* <section className="py-16 md:py-20 bg-white px-4 md:px-6">
           <div className="max-w-7xl mx-auto">
              <h2 className="text-2xl md:text-4xl font-bold text-loly-sky font-serif mb-8 md:mb-12 italic text-start">{t("topSellerProducts")}</h2>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 text-start">
@@ -176,7 +80,7 @@ export const HomePage=()=>{
                 ))}
              </div>
           </div>
-        </section>
+        </section> */}
 
         {/* 4. Customer Feedbacks */}
         <section className="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto text-start">

@@ -50,6 +50,8 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
   const { register, control, handleSubmit, setValue, setError, getValues, formState: { errors } } =
     useForm<CheckoutValues>({
       resolver: zodResolver(schema),
+      mode: 'onBlur',
+      reValidateMode: 'onChange',
       defaultValues: {
         paymentMethodId: '', addressId: '', deliveryNoticeAcknowledged: false,
         guest: { fullName: '', phone: '', email: '', governorate: '', district: '', street: '', whatsAppPhone: '' },
@@ -129,7 +131,9 @@ const [knownIds, setKnownIds] = useState<string[] | null>(null);
             <OrderSummary
             total={preview.data?.data.payableTotal ?? cart.payableTotal}
             isPending={order.isPending}
-            disabled={!preview.data ||preview.data?.data.hasBlockingIssues}
+            disabled={isGuest
+              ? preview.data?.data.hasBlockingIssues === true
+              : !preview.data || preview.data.data.hasBlockingIssues}
             />
         </section>
       </form>

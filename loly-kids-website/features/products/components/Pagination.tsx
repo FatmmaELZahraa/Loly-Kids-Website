@@ -1,14 +1,14 @@
 
-import { useTranslations } from 'next-intl';
+'use client';
+import MuiPagination from '@mui/material/Pagination';
+import { useLocale } from 'next-intl';
 export default function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
-  const t = useTranslations("Products");
+  const locale = useLocale();
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex justify-center items-center gap-4 mt-10">
-      <button type="button" disabled={page <= 1} onClick={() => onChange(page - 1)} className="px-4 py-2 rounded-xl border disabled:opacity-40">{t("previous")}</button>
-      <span className="text-sm">{page} / {totalPages}</span>
-      <button type="button" disabled={page >= totalPages} onClick={() => onChange(page + 1)} className="px-4 py-2 rounded-xl border disabled:opacity-40">{t("next")}</button>
+    <div className="flex justify-center mt-10">
+      <MuiPagination count={totalPages} page={page} onChange={(_, value) => onChange(value)} color="primary" shape="rounded" dir={locale === 'ar' ? 'rtl' : 'ltr'} />
     </div>
   );
 }
