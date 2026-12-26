@@ -1,8 +1,12 @@
 'use client';
 
-import Link from 'next/link';
+
+import { useTranslations } from 'next-intl';
+import { Link } from '../../i18n/navigation';
 import { LogOut, X } from 'lucide-react';
 import { useLogout } from '../../features/Auth/hooks/useLogOut';
+import { translateMessage } from "../../i18n/translate-message";
+
 
 interface Category {
   id: string;
@@ -29,6 +33,7 @@ export default function MobileMenu({
   isAuthenticated,
   categories,
 }: MobileMenuProps) {
+  const t = useTranslations("Navbar");
   const { mutate, isPending } = useLogout();
 
   if (!isOpen) return null;
@@ -50,17 +55,16 @@ export default function MobileMenu({
       />
 
       {/* Drawer */}
-      <div className="absolute top-0 left-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
+      <div className="absolute top-0 start-0 w-[280px] h-full bg-white shadow-2xl flex flex-col animate-in slide-in-from-left duration-300">
 
         {/* Header */}
         <div className="p-5 flex justify-between items-center border-b">
           <span className="font-serif italic font-bold text-loly-rose text-lg">
-            Loly Kids Menu
-          </span>
+            {t("lolyKidsMenu")}</span>
 
           <button
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t("closeMenu")}
             className="hover:rotate-90 transition-transform duration-300"
           >
             <X className="w-6 h-6 text-gray-400" />
@@ -77,16 +81,14 @@ export default function MobileMenu({
                 onClick={onClose}
                 className="w-full bg-loly-pink text-white text-center py-3 rounded-xl font-bold shadow-md active:scale-95 transition-all"
               >
-                Sign In
-              </Link>
+                {t("signIn")}</Link>
 
               <Link
                 href="/signup"
                 onClick={onClose}
                 className="w-full bg-white text-loly-blue border-2 border-loly-blue text-center py-3 rounded-xl font-bold active:scale-95 transition-all"
               >
-                Sign Up
-              </Link>
+                {t("signUp")}</Link>
             </div>
           ) : (
             <button
@@ -95,12 +97,12 @@ export default function MobileMenu({
               className="w-full flex items-center justify-center gap-2 bg-loly-pink text-white py-3 rounded-xl font-bold shadow-md mb-8 disabled:opacity-50"
             >
               <LogOut size={18} />
-              {isPending ? 'Logging out...' : 'Logout'}
+              {isPending ? t("loggingOut") : t("logout")}
             </button>
           )}
 
           {/* Main Links */}
-          <ul className="space-y-5 text-gray-700 font-semibold text-left">
+          <ul className="space-y-5 text-gray-700 font-semibold text-start">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -108,7 +110,7 @@ export default function MobileMenu({
                   onClick={onClose}
                   className="hover:text-loly-pink block font-serif"
                 >
-                  {link.name}
+                  {translateMessage(link.name, "Navbar", t)}
                 </Link>
               </li>
             ))}
@@ -116,8 +118,7 @@ export default function MobileMenu({
             {/* Categories */}
             <li className="pt-4">
               <p className="text-xs text-gray-400 uppercase tracking-widest font-bold mb-4 font-serif">
-                Shop Categories
-              </p>
+                {t("shopCategories")}</p>
 
               <ul className="space-y-4 text-gray-600 font-medium">
                 {categories.map((category) => (
@@ -139,8 +140,7 @@ export default function MobileMenu({
         {/* Footer */}
         <div className="p-5 bg-gray-50 text-center">
           <p className="text-[10px] text-gray-400 italic">
-            Loly Kids Store - Made with Love 2026
-          </p>
+            {t("storeTagline")}</p>
         </div>
       </div>
     </div>

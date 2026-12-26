@@ -1,12 +1,12 @@
 import api from '../../../../axios/apiClient';
-import type { UpdateCategoryValues } from '../schemas/category';
+import type { UpdateCategoryRequest } from '../categories.types';
 
 export const updateCategoryApi = async ({
   id,
   body,
 }: {
   id: string;
-  body: UpdateCategoryValues;
+  body: UpdateCategoryRequest;
 }) => {
   const response = await api.put(`admin/categories/${id}`, body);
   return response.data;

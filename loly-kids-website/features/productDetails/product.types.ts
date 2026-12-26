@@ -27,7 +27,17 @@ export interface ProductVariant {
   effectivePrice: number;
 }
 
-export interface ProductDetails {
+export type ProductLanguage = 'ar' | 'en';
+
+export interface MultilingualProductFields {
+  sourceLanguage: ProductLanguage;
+  nameEn: string | null;
+  nameAr: string | null;
+  descriptionEn: string | null;
+  descriptionAr: string | null;
+}
+
+export interface ProductDetails extends MultilingualProductFields {
   id: string;
   primaryCategoryId: string;
   name: string;

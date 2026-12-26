@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Menu } from 'lucide-react';
 import TopBar from './Navbar/TopBar';
@@ -8,6 +10,7 @@ import CenterLinks from './Navbar/CenterLinks';
 import AuthActions from './Navbar/AuthActions';
 import CategoriesNav from './Navbar/CategoriesNav';
 import MobileMenu from './Navbar/MobileMenu';
+import { useCart } from '../features/cart/hooks/useCart';
 
 
 interface Category {
@@ -25,7 +28,9 @@ export default function Navbar({
   isAuthenticated = false,
   categories = [],
 }: NavbarProps) {
+  const t = useTranslations("Navbar");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { data: cart, error } = useCart();
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
@@ -40,12 +45,12 @@ export default function Navbar({
           <button
             onClick={() => setIsMobileMenuOpen(true)}
             className="md:hidden p-2 text-loly-sky"
-            aria-label="Open menu"
+            aria-label={t("openMenu")}
           >
             <Menu className="w-6 h-6" />
           </button>
 
-          <ProfileActions isAuthenticated={isAuthenticated} />
+          <ProfileActions isAuthenticated={isAuthenticated} cartCount={cart?.totalItemsCount ??0} />
         </div>
 
         {/* Center */}

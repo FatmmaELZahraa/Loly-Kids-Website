@@ -1,9 +1,13 @@
+
+import { useTranslations } from 'next-intl';
 import type { InputHTMLAttributes, SelectHTMLAttributes } from 'react';
 import type { AdminCategory } from '../categories.types';
 import CategoryField, { inputClass } from './CategoryField';
 
 type CategoryFieldName =
-  | 'name'
+  | 'sourceLanguage'
+  | 'nameAr'
+  | 'nameEn'
   | 'slug'
   | 'parentCategoryId'
   | 'requiresSize'
@@ -11,7 +15,7 @@ type CategoryFieldName =
   | 'isActive';
 
 type CategoryFieldErrors = Partial<
-  Record<'name' | 'slug' | 'parentCategoryId', string | undefined>
+  Record<'nameAr' | 'nameEn' | 'slug' | 'parentCategoryId', string | undefined>
 >;
 
 type CategoryFormFieldsProps = {
@@ -31,6 +35,7 @@ export default function CategoryFormFields({
   register,
   errors,
 }: CategoryFormFieldsProps) {
+  const t = useTranslations("AdminCategories");
   function isDescendant(candidateId: string) {
     let parentId = categories.find(
       (item) => item.id === candidateId
@@ -59,15 +64,33 @@ export default function CategoryFormFields({
 
   return (
     <div className="space-y-5">
+      <div className="space-y-1">
+        <label htmlFor="category-source-language" className="block px-2 text-start text-[10px] font-bold uppercase text-gray-400">
+          {t('sourceLanguage')}
+        </label>
+        <select id="category-source-language" className={inputClass} {...(register('sourceLanguage') as SelectHTMLAttributes<HTMLSelectElement>)}>
+          <option value="ar">{t('arabic')}</option>
+          <option value="en">{t('english')}</option>
+        </select>
+      </div>
+
       <CategoryField
-        label="Category name"
-        error={errors.name}
-        {...(register('name') as InputHTMLAttributes<HTMLInputElement>)}
+        label={t('arabicCategoryName')}
+        error={errors.nameAr}
+        dir="rtl"
+        {...(register('nameAr') as InputHTMLAttributes<HTMLInputElement>)}
       />
 
       <CategoryField
-        label="Slug"
-        placeholder="e.g. baby-clothes"
+        label={t('englishCategoryName')}
+        error={errors.nameEn}
+        dir="ltr"
+        {...(register('nameEn') as InputHTMLAttributes<HTMLInputElement>)}
+      />
+
+      <CategoryField
+        label={t("slug")}
+        placeholder={t("exampleSlug")}
         error={errors.slug}
         {...(register('slug') as InputHTMLAttributes<HTMLInputElement>)}
       />
@@ -75,17 +98,16 @@ export default function CategoryFormFields({
       <div className="space-y-1">
         <label
           htmlFor="category-parent"
-          className="px-2 text-[10px] font-bold uppercase text-gray-400"
+          className="px-2 text-start text-[10px] font-bold uppercase text-gray-400"
         >
-          Parent category
-        </label>
+          {t("parentCategory")}</label>
 
         <select
           id="category-parent"
           className={inputClass}
           {...(register('parentCategoryId') as SelectHTMLAttributes<HTMLSelectElement>)}
         >
-          <option value="">No Parent Category</option>
+          <option value="">{t("noParentCategory")}</option>
 
           {parentOptions.map((item) => (
             <option key={item.id} value={item.id}>
@@ -106,16 +128,14 @@ export default function CategoryFormFields({
           type="checkbox"
           {...(register('requiresSize') as InputHTMLAttributes<HTMLInputElement>)}
         />
-        Requires size
-      </label>
+        {t("requiresSize")}</label>
 
       <label className="flex items-center gap-2 text-sm text-gray-600">
         <input
           type="checkbox"
           {...(register('requiresColor') as InputHTMLAttributes<HTMLInputElement>)}
         />
-        Requires color
-      </label>
+        {t("requiresColor")}</label>
 
       {withActive && (
         <label className="flex items-center gap-2 text-sm text-gray-600">
@@ -123,8 +143,7 @@ export default function CategoryFormFields({
             type="checkbox"
             {...(register('isActive') as InputHTMLAttributes<HTMLInputElement>)}
           />
-          Active
-        </label>
+          {t("active")}</label>
       )}
     </div>
   );

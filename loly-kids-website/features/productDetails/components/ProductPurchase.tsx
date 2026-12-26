@@ -1,12 +1,18 @@
 'use client';
+
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FaShoppingCart, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
 import OptionPicker from './OptionPicker';
 import { ProductDetails } from '../product.types';
+import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 const unique = (values: (string | null)[]) => [...new Set(values.filter((v): v is string => !!v))];
 
 export default function ProductPurchase({ product }: { product: ProductDetails }) {
+  const t = useTranslations("ProductDetails");
+  const addToCart = useAddToCart();
+
   const [size, setSize] = useState('');
   const [color, setColor] = useState('');
 
@@ -23,28 +29,31 @@ export default function ProductPurchase({ product }: { product: ProductDetails }
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
-        <span className="text-3xl font-bold text-loly-sky">{price} EGP</span>
+        <span className="text-3xl font-bold text-loly-sky">{price} {t("egp")}</span>
         {price < product.basePrice && (
-          <span className="text-xl text-gray-300 line-through">{product.basePrice} EGP</span>
+          <span className="text-xl text-gray-300 line-through">{product.basePrice} {t("egp")}</span>
         )}
       </div>
 
-      <OptionPicker label="Select Size" options={sizes} value={activeSize}
+      <OptionPicker label={t("selectSize")} options={sizes} value={activeSize}
         onChange={(value) => { setSize(value); setColor(''); }} />
-      <OptionPicker label="Select Color" options={colors} value={activeColor} onChange={setColor} />
+      <OptionPicker label={t("selectColor")} options={colors} value={activeColor} onChange={setColor} />
 
       {variant && (
         <p className={`flex items-center gap-2 font-bold text-xs uppercase ${variant.isInStock ? 'text-green-500' : 'text-red-500'}`}>
           {variant.isInStock
-            ? <><FaCheckCircle /> In Stock ({variant.stockQuantity} units left)</>
-            : <><FaExclamationTriangle /> Out of Stock</>}
+            ? <><FaCheckCircle /> {t("stockCountRemaining", { count: variant.stockQuantity })}</>
+            : <><FaExclamationTriangle /> {t("outOfStock")}</>}
         </p>
       )}
 
       {/* connect to the cart module later */}
-      <button type="button" disabled={!variant?.isInStock}
+      <button type="button"  disabled={!variant?.isInStock || addToCart.isPending}
+  onClick={() => variant && addToCart.mutate({
+    itemType: 1, productId: product.id, variantId: variant.id, packageOfferId: null, quantity: 1,
+  })}
         className="w-full flex items-center justify-center gap-3 py-5 rounded-[2rem] font-bold text-lg bg-gray-900 text-white hover:bg-loly-sky disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed">
-        Add to Cart <FaShoppingCart />
+        {t("addToCart")}<FaShoppingCart />
       </button>
     </div>
   );

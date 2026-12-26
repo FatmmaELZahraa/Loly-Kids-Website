@@ -1,3 +1,5 @@
+
+import { useTranslations } from 'next-intl';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Dialog,
@@ -5,15 +7,12 @@ import {
   DialogContent,
   DialogTitle,
 } from '@mui/material';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 import type { AdminCategory } from '../categories.types';
-import { useCreateCategory } from '../hooks/useCreateCategory';
 import { useUpdateCategory } from '../hooks/useUpdateCategory';
 import {
-  createCategorySchema,
   updateCategorySchema,
-  type CreateCategoryValues,
   type UpdateCategoryValues,
 } from '../schemas/category';
 
@@ -24,15 +23,19 @@ export function EditCategoryForm({
   category,
   onClose,
 }: CategoryFormDialogProps & { category: AdminCategory }) {
+  const t = useTranslations("AdminCategories");
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
   } = useForm<UpdateCategoryValues>({
     resolver: zodResolver(updateCategorySchema),
     defaultValues: {
-      name: category.name,
+      sourceLanguage: category.sourceLanguage ?? 'ar',
+      nameAr: category.nameAr ?? (category.sourceLanguage === 'ar' || !category.sourceLanguage ? category.name : ''),
+      nameEn: category.nameEn ?? (category.sourceLanguage === 'en' ? category.name : ''),
       slug: category.slug,
       parentCategoryId: category.parentCategoryId,
       requiresSize: category.requiresSize,
@@ -40,6 +43,7 @@ export function EditCategoryForm({
       isActive: category.isActive,
     },
   });
+  const sourceLanguage = useWatch({ control, name: 'sourceLanguage' });
 
   const { mutate, isPending } = useUpdateCategory(setError);
 
@@ -47,7 +51,7 @@ export function EditCategoryForm({
     mutate(
       {
         id: category.id,
-        body: values,
+        values,
       },
       {
         onSuccess: onClose,
@@ -62,8 +66,8 @@ export function EditCategoryForm({
       fullWidth
       maxWidth="sm"
     >
-      <form onSubmit={onSubmit} noValidate dir="ltr">
-        <DialogTitle>Edit Category</DialogTitle>
+      <form onSubmit={onSubmit} noValidate dir={sourceLanguage === 'ar' ? 'rtl' : 'ltr'}>
+        <DialogTitle>{t("editCategory")}</DialogTitle>
 
         <DialogContent dividers>
           <CategoryFormFields
@@ -80,7 +84,8 @@ export function EditCategoryForm({
               })
             }
             errors={{
-              name: errors.name?.message,
+              nameAr: errors.nameAr?.message,
+              nameEn: errors.nameEn?.message,
               slug: errors.slug?.message,
               parentCategoryId: errors.parentCategoryId?.message,
             }}
@@ -94,15 +99,14 @@ export function EditCategoryForm({
             disabled={isPending}
             className="px-6 py-3 font-bold text-gray-400"
           >
-            Cancel
-          </button>
+            {t("cancel")}</button>
 
           <button
             type="submit"
             disabled={isPending}
             className="rounded-2xl bg-gray-900 px-6 py-3 font-bold text-white disabled:opacity-60"
           >
-            {isPending ? 'Saving...' : 'Save Changes'}
+            {isPending ? t("saving") : t("saveChanges")}
           </button>
         </DialogActions>
       </form>

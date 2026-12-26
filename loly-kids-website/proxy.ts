@@ -1,75 +1,127 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { APIURL } from './constant/api';
+import { NextRequest, NextResponse } from "next/server";
+import createMiddleware from "next-intl/middleware";
+
+import { APIURL } from "./constant/api";
+import { routing } from "./i18n/routing";
+
+const intlMiddleware = createMiddleware(routing);
 
 function isTokenExpired(token: string) {
   try {
     const payload = JSON.parse(
-      Buffer.from(token.split('.')[1], 'base64url').toString()
+      Buffer.from(token.split(".")[1], "base64url").toString()
     );
-    return !payload.exp || payload.exp * 1000 <= Date.now();
+
+    if (!payload.exp) return true;
+
+    return payload.exp * 1000 <= Date.now();
   } catch {
     return true;
   }
 }
 
-function redirectToLogin(request: NextRequest) {
-  return NextResponse.redirect(new URL('/login', request.url));
-}
+function mergeCookies(
+  existingCookieHeader: string,
+  setCookieHeaders: string[]
+) {
+  const cookieMap = new Map<string, string>();
 
-function mergeCookies(cookieHeader: string, setCookies: string[]) {
-  const map = new Map<string, string>();
+  existingCookieHeader.split(";").forEach((pair) => {
+    const [key, ...rest] = pair.trim().split("=");
 
-  [...cookieHeader.split(';'), ...setCookies.map((c) => c.split(';')[0])].forEach(
-    (pair) => {
-      const [key, ...rest] = pair.trim().split('=');
-      if (key) map.set(key, rest.join('='));
+    if (key) {
+      cookieMap.set(key, rest.join("="));
     }
-  );
+  });
 
-  return Array.from(map, ([key, value]) => `${key}=${value}`).join('; ');
+  setCookieHeaders.forEach((setCookie) => {
+    const [cookiePair] = setCookie.split(";");
+    const [key, ...rest] = cookiePair.trim().split("=");
+
+    if (key) {
+      cookieMap.set(key, rest.join("="));
+    }
+  });
+
+  return Array.from(cookieMap.entries())
+    .map(([key, value]) => `${key}=${value}`)
+    .join("; ");
 }
 
 export default async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Redirect root to Arabic.
+  if (pathname === "/") {
+    return NextResponse.redirect(new URL("/ar", request.url), 307);
+  }
+
+  // Skip refresh for prefetch requests.
   const isPrefetch =
-    request.headers.get('next-router-prefetch') === '1' ||
-    request.headers.get('purpose') === 'prefetch';
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.get("purpose") === "prefetch" ||
+    request.headers.get("x-middleware-prefetch") === "1";
 
-  if (isPrefetch) return NextResponse.next();
+  if (isPrefetch) {
+    return intlMiddleware(request);
+  }
 
-  const jwt = request.cookies.get('loly_access')?.value;
-  const refreshToken = request.cookies.get('loly_refresh')?.value;
-  console.log("jwt",jwt)
-  console.log("refreshToken",refreshToken)
+  const accessToken = request.cookies.get("loly_access")?.value;
+  const refreshToken = request.cookies.get("loly_refresh")?.value;
 
-  if (jwt && !isTokenExpired(jwt)) return NextResponse.next();
-  if (!refreshToken) return redirectToLogin(request);
+  // No access token or no refresh token: continue as Guest.
+ if (!refreshToken) {
+  return intlMiddleware(request);
+    }
 
+    if (accessToken && !isTokenExpired(accessToken)) {
+      return intlMiddleware(request);
+    }
+
+
+  // Access token expired: try refreshing it.
   try {
-    const res = await fetch(`${APIURL}auth/refresh/`, {
-      method: 'POST',
-      headers: { Cookie: request.headers.get('cookie') ?? '' },
-      cache: 'no-store',
+    const refreshResponse = await fetch(`${APIURL}auth/refresh/`, {
+      method: "POST",
+      headers: {
+        Cookie: request.headers.get("cookie") ?? "",
+      },
+      cache: "no-store",
     });
 
-    if (!res.ok) return redirectToLogin(request);
+    if (!refreshResponse.ok) {
+      return intlMiddleware(request);
+    }
 
-    const setCookies = res.headers.getSetCookie();
+    const setCookies = refreshResponse.headers.getSetCookie();
 
-    // so Server Components see the new token in this same request
-    const headers = new Headers(request.headers);
-    headers.set('cookie', mergeCookies(headers.get('cookie') ?? '', setCookies));
+    // Update cookies for the current server-side request.
+    const requestHeaders = new Headers(request.headers);
 
-    const response = NextResponse.next({ request: { headers } });
+    requestHeaders.set(
+      "cookie",
+      mergeCookies(request.headers.get("cookie") ?? "", setCookies)
+    );
 
-    // save the new cookies in the browser
-    setCookies.forEach((c) => response.headers.append('Set-Cookie', c));
+    const updatedRequest = new NextRequest(request.url, {
+      headers: requestHeaders,
+    });
+
+    const response = intlMiddleware(updatedRequest);
+
+    // Persist refreshed cookies in the browser.
+    setCookies.forEach((cookie) => {
+      response.headers.append("Set-Cookie", cookie);
+    });
 
     return response;
-  } catch {
-    return redirectToLogin(request);
+  } catch (error) {
+    console.error("Token refresh failed:", error);
+
+    return intlMiddleware(request);
   }
 }
 
 export const config = {
-  matcher: ['/account/:path*','/admin/:path*'],
+  matcher: ["/((?!api|trpc|_next|_vercel|.*\\..*).*)"],
 };

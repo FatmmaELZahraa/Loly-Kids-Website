@@ -1,3 +1,5 @@
+
+import { useTranslations } from 'next-intl';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { AgeRange } from '../age-ranges.types';
 
@@ -20,6 +22,7 @@ export default function AgeRangeTableRow({
   onEdit,
   onDelete,
 }: AgeRangeTableRowProps) {
+  const t = useTranslations("AdminAgeRanges");
   return (
     <tr className="transition-colors hover:bg-loly-pink/5">
       <td className="px-6 py-5 font-bold text-gray-800">
@@ -27,11 +30,11 @@ export default function AgeRangeTableRow({
       </td>
 
       <td className="px-6 py-5 text-sm text-gray-600">
-        {range.minimumMonths} months
+        {range.minimumMonths} {t("months")}
       </td>
 
       <td className="px-6 py-5 text-sm text-gray-600">
-        {range.maximumMonths} months
+        {range.maximumMonths} {t("months")}
       </td>
 
       <td className="px-6 py-5">
@@ -42,7 +45,7 @@ export default function AgeRangeTableRow({
               : 'bg-gray-100 text-gray-500'
           }`}
         >
-          {range.isActive ? 'Active' : 'Inactive'}
+          {range.isActive ? t("active") : t("inactive")}
         </span>
       </td>
 
@@ -55,7 +58,7 @@ export default function AgeRangeTableRow({
           <button
             type="button"
             onClick={() => onEdit(range)}
-            aria-label={`Edit ${range.name}`}
+            aria-label={t("edit", { name: range.name })}
             className="rounded-xl bg-gray-50 p-2.5 text-gray-400 transition hover:bg-loly-sky/10 hover:text-loly-sky"
           >
             <Pencil size={16} />
@@ -64,7 +67,7 @@ export default function AgeRangeTableRow({
           <button
             type="button"
             onClick={() => onDelete(range)}
-            aria-label={`Delete ${range.name}`}
+            aria-label={t("delete", { name: range.name })}
             className="rounded-xl bg-gray-50 p-2.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
           >
             <Trash2 size={16} />

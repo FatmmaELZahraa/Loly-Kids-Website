@@ -7,6 +7,7 @@ import { setFormErrors } from '../../../../lib/set-form-errors';
 import { createCategoryApi } from '../api/create-category';
 import type { CreateCategoryValues } from '../schemas/category';
 import { categoryKeys } from '../utils/categories.keys';
+import { toCreateCategoryBody } from '../utils/to-body';
 
 export const useCreateCategory = (
   setError: UseFormSetError<CreateCategoryValues>
@@ -14,7 +15,7 @@ export const useCreateCategory = (
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: createCategoryApi,
+    mutationFn: (values: CreateCategoryValues) => createCategoryApi(toCreateCategoryBody(values)),
     meta: { inlineError: true },
     onSuccess: () => {
       toast.success('Category created');

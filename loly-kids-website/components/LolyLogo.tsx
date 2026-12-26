@@ -1,6 +1,9 @@
+
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
 const LolyLogo = () => {
+  const t = useTranslations("LolyLogo");
   return (
     /* الحاوية الخارجية: هي التي تقوم بعملية القص */
     <div className="relative flex justify-center items-center mb-6">
@@ -20,7 +23,7 @@ const LolyLogo = () => {
         {/* الصورة نفسها داخل الحاوية */}
         <Image 
           src="/logo.jpg" // المسار داخل مجلد public
-          alt="Loly Kids Logo"
+          alt={t("lolyKidsLogo")}
           width={400} // عرض الصورة الأصلي تقريباً
           height={400} // طول الصورة الأصلي
           className="

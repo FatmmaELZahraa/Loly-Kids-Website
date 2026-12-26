@@ -25,6 +25,13 @@ const api = axios.create({
 });
  const WRONG_PASSWORD_CODE = 'Auth.InvalidCredentials';
 api.interceptors.request.use((config) => {
+   if (!config.headers.get("Accept-Language")) {
+    const locale = Cookies.get("NEXT_LOCALE") || "ar";
+    config.headers.set(
+      "Accept-Language",
+      locale.split("-")[0]
+    );
+  }
   return config;
 });
 
@@ -129,7 +136,7 @@ function redirectToLogin() {
     Cookies.get("NEXT_LOCALE")?.split("-")[0] ||
     "ar";
 
-  window.location.href = `/${locale}/login`;
+  window.location.href = `/login`;
 }
 
 export default api;

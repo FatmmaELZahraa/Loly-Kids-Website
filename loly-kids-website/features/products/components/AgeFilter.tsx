@@ -1,9 +1,13 @@
-import { PublicAgeRange } from "../../ageRangesCustomer/getAgeRanges.types";
 
-const formatAge = (months: number) => {
+import { useTranslations } from 'next-intl';
+import { PublicAgeRange } from "../../ageRangesCustomer/getAgeRanges.types";
+import { translateMessage } from "../../../i18n/translate-message";
+
+
+const formatAge = (months: number, t: ReturnType<typeof useTranslations>) => {
   const years = Math.round(months / 12);
 
-  return `${years} ${years === 1 ? "year" : "years"}`;
+  return `${years} ${translateMessage(years === 1 ? 'year' : 'years', "Products", t)}`;
 };
 
 export default function AgeFilter({
@@ -15,11 +19,11 @@ export default function AgeFilter({
   onChange: (id?: string) => void;
   data: PublicAgeRange[];
 }) {
+  const t = useTranslations("Products");
   return (
     <div className="bg-gray-50 p-4 rounded-2xl mb-8 flex items-center gap-4 overflow-x-auto no-scrollbar">
       <span className="text-xs font-serif text-gray-500 uppercase whitespace-nowrap">
-        Filter by Age:
-      </span>
+        {t("filterByAge")}</span>
 
       {data.map((age) => (
         <button
@@ -32,7 +36,7 @@ export default function AgeFilter({
               : "bg-white border-gray-200 text-gray-600"
           }`}
         >
-          {formatAge(age.minimumMonths)} - {formatAge(age.maximumMonths)}
+          {formatAge(age.minimumMonths, t)} - {formatAge(age.maximumMonths, t)}
         </button>
       ))}
     </div>

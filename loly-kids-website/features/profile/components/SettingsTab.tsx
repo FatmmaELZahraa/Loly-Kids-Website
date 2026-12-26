@@ -1,4 +1,6 @@
 'use client';
+
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
@@ -9,15 +11,20 @@ import { useUpdatePhone } from '../hooks/useUpdatePhone';
 import type { CurrentUser } from '../profile.types';
 import { settingsSchema, type SettingsValues } from '../schemas/settings-schema';
 import { GENDERS } from '../utils/genders';
+import { translateMessage } from "../../../i18n/translate-message";
+
 
 const inputClass =
-  'w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 md:py-2.5 focus:border-loly-sky outline-none transition-all text-sm text-left placeholder:text-left';
-const labelClass = 'text-xs md:text-sm font-semibold text-gray-600 block px-1 text-left';
+  'w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 md:py-2.5 focus:border-loly-sky outline-none transition-all text-sm text-start placeholder:text-start';
+const labelClass = 'text-xs md:text-sm font-semibold text-gray-600 block px-1 text-start';
 
-const Error = ({ message }: { message?: string }) =>
-  message ? <p className="text-xs text-red-500 px-1">{message}</p> : null;
+const Error = ({ message }: { message?: string }) => {
+  const t = useTranslations('Profile');
+  return message ? <p className="text-xs text-red-500 px-1">{translateMessage(message, "Profile", t)}</p> : null;
+};
 
 export default function SettingsTab({ user }: { user: CurrentUser }) {
+  const t = useTranslations("Profile");
   const {
     register, handleSubmit, setError, resetField,
     formState: { errors, dirtyFields, isSubmitting },
@@ -90,33 +97,33 @@ export default function SettingsTab({ user }: { user: CurrentUser }) {
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 md:slide-in-from-left-4 duration-500">
-      <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 font-serif text-left">Account Settings</h3>
-      <form onSubmit={onSubmit} noValidate className="space-y-4 md:space-y-6 w-full max-w-2xl text-left">
+      <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 font-serif text-start">{t("accountSettings")}</h3>
+      <form onSubmit={onSubmit} noValidate className="space-y-4 md:space-y-6 w-full max-w-2xl text-start">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1 md:space-y-2">
-            <label className={labelClass}>Full Name</label>
-            <input type="text" placeholder="Enter full name" className={inputClass} {...register('fullName')} />
+            <label className={labelClass}>{t("fullName")}</label>
+            <input type="text" placeholder={t("enterFullName")} className={inputClass} {...register('fullName')} />
             <Error message={errors.fullName?.message} />
           </div>
           <div className="space-y-1 md:space-y-2">
-            <label className={labelClass}>Phone Number</label>
+            <label className={labelClass}>{t("phoneNumber")}</label>
             <input type="tel" placeholder="01xxxxxxxxx" className={inputClass} {...register('phone')} />
             <Error message={errors.phone?.message} />
           </div>
         </div>
         <div className="space-y-1 md:space-y-2">
-          <label className={labelClass}>Email Address</label>
+          <label className={labelClass}>{t("emailAddress")}</label>
           <input type="email" placeholder="email@example.com" className={inputClass} {...register('newEmail')} />
           <Error message={errors.newEmail?.message} />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div className="space-y-1 md:space-y-2">
-            <label className={labelClass}>New Password</label>
+            <label className={labelClass}>{t("newPassword")}</label>
             <input type="password" autoComplete="new-password" placeholder="********" className={inputClass} {...register('newPassword')} />
             <Error message={errors.newPassword?.message} />
           </div>
           <div className="space-y-1 md:space-y-2">
-            <label className={labelClass}>Current Password</label>
+            <label className={labelClass}>{t("currentPassword")}</label>
             <input type="password" autoComplete="current-password" placeholder="********" className={inputClass} {...register('currentPassword')} />
             <Error message={errors.currentPassword?.message} />
           </div>
@@ -124,7 +131,7 @@ export default function SettingsTab({ user }: { user: CurrentUser }) {
         <Error message={errors.root?.message} />
         <div className="pt-4">
           <button disabled={isSubmitting} className="w-full md:w-auto bg-loly-pink text-white px-10 py-3 rounded-full font-bold shadow-xl hover:scale-105 transition-all text-sm disabled:opacity-60">
-            {isSubmitting ? 'Saving...' : 'Save Changes'}
+            {isSubmitting ? t("saving") : t("saveChanges")}
           </button>
         </div>
       </form>
