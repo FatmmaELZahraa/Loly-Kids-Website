@@ -3,6 +3,9 @@
     "shopping": "Shopping",
     "clothesCollection": "Clothes Collection",
     "newArrivals": "New Arrivals",
+    "games": "Games",
+    "productsLoadError": "Products could not be loaded. Please try again.",
+    "noProducts": "No products are available right now.",
     "bestSellers": "Best Sellers",
     "customerCare": "Customer Care",
     "trackOrder": "Track Order",
@@ -44,7 +47,9 @@
     "deliveryAnswer": "Yes, we deliver to all governorates within 3-5 days.",
     "new": "NEW",
     "product": "product",
-    "seller": "seller"
+    "seller": "seller",
+    "games":"New Games Collection",
+    "noProducts":"No products are available right now."
   },
   "LolyLogo": {
     "lolyKidsLogo": "Loly Kids Logo"
@@ -481,6 +486,8 @@
     "placingOrder": "Placing order...",
     "fullName": "Full Name",
     "phone": "Phone",
+    "governorate": "Governorate",
+    "district": "District",
     "optionalEmail": "Email (optional)",
     "optionalWhatsApp": "WhatsApp (optional)",
     "streetBuildingApartment": "Street, Building, Apartment"

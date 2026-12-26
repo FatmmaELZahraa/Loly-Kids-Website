@@ -3,6 +3,9 @@
     "shopping": "التسوق",
     "clothesCollection": "تشكيلة الملابس",
     "newArrivals": "وصل حديثًا",
+    "games": "الألعاب",
+    "productsLoadError": "تعذر تحميل المنتجات. حاول مرة أخرى.",
+    "noProducts": "لا توجد منتجات متاحة حاليًا.",
     "bestSellers": "الأكثر مبيعًا",
     "customerCare": "خدمة العملاء",
     "trackOrder": "تتبع الطلب",
@@ -44,7 +47,9 @@
     "deliveryAnswer": "نعم، نوصل إلى جميع المحافظات خلال 3 إلى 5 أيام.",
     "new": "جديد",
     "product": "منتج",
-    "seller": "البائع"
+    "seller": "البائع",
+    "games":"تشكيلة متنوعه من الالعاب",
+    "noProducts":"لا توجد منتجات متاحة حاليًا."
   },
   "LolyLogo": {
     "lolyKidsLogo": "شعار لولي كيدز"
@@ -481,6 +486,8 @@
     "placingOrder": "جارٍ تأكيد الطلب...",
     "fullName": "الاسم الكامل",
     "phone": "الهاتف",
+    "governorate": "المحافظة",
+    "district": "المنطقة",
     "optionalEmail": "البريد الإلكتروني (اختياري)",
     "optionalWhatsApp": "واتساب (اختياري)",
     "streetBuildingApartment": "الشارع، المبنى، الشقة"
