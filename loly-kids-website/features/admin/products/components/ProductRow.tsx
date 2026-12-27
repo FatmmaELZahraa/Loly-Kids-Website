@@ -7,6 +7,7 @@ import Image from 'next/image';
 import {
   FaBox,
   FaEdit,
+  FaEye,
   FaTrash,
 } from 'react-icons/fa';
 
@@ -22,6 +23,7 @@ import {
 import { useDeleteProduct } from '../hooks/useDeleteProduct';
 import type { AdminProduct } from '../products.types';
 import { mediaUrl } from '../../../productDetails/utils/media-url';
+import { Link } from '../../../../i18n/navigation';
 
 interface ProductRowProps {
   product: AdminProduct;
@@ -78,30 +80,46 @@ export default function ProductRow({
             {product.basePrice} {t("egp")}</p>
 
           <p className="text-sm text-gray-500">
-            {product.variantCount} {t("variants2")} · {product.totalStock} {t("inStock")}
-            {!product.isActive && ` · ${t("inactive")}`}
-          </p>
+  {product.variantCount} {t("variants2")} ·{" "}
+  <span
+    className={product.totalStock === 0 ? "text-red-500" : "text-green-600"}
+  >
+    {product.totalStock} {t("inStock")}
+  </span>
+  {" · "}
+  <span className={product.isActive ? "text-green-600" : "text-red-500"}>
+    {product.isActive ? t("active") : t("inactive")}
+  </span>
+</p>
         </div>
 
-        <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label={t("edit")}
-            onClick={onEdit}
-            className="p-3 text-gray-400 hover:text-loly-rose"
-          >
-            <FaEdit />
-          </button>
+       <div className="flex gap-2">
+  <Link
+    href={`/products/${product.id}`}
+    aria-label={t("view")}
+    className="p-3 text-gray-400 hover:text-loly-sky transition-colors"
+  >
+    <FaEye />
+  </Link>
 
-          <button
-            type="button"
-            aria-label={t("delete")}
-            onClick={() => setIsDeleteDialogOpen(true)}
-            className="p-3 text-gray-400 hover:text-red-500"
-          >
-            <FaTrash />
-          </button>
-        </div>
+  <button
+    type="button"
+    aria-label={t("edit")}
+    onClick={onEdit}
+    className="p-3 text-gray-400 hover:text-loly-rose transition-colors"
+  >
+    <FaEdit />
+  </button>
+
+  <button
+    type="button"
+    aria-label={t("delete")}
+    onClick={() => setIsDeleteDialogOpen(true)}
+    className="p-3 text-gray-400 hover:text-red-500 transition-colors"
+  >
+    <FaTrash />
+  </button>
+</div>
       </div>
 
       <Dialog

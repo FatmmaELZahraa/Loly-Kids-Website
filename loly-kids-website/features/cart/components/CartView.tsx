@@ -40,7 +40,7 @@ export default function CartView() {
               <EmptyCart />
             )}
 
-            <Link href="/clothes" className="inline-flex items-center gap-2 text-gray-400 font-bold hover:text-loly-rose transition-colors mt-4 text-sm font-serif">
+            <Link href="/products" className="inline-flex items-center gap-2 text-gray-400 font-bold hover:text-loly-rose transition-colors mt-4 text-sm font-serif">
               <FaArrowLeft size={12} /> {t("continueShopping")}</Link>
           </div>
 

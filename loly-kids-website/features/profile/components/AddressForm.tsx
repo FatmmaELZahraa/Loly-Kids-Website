@@ -12,7 +12,11 @@ import { addressSchema, AddressValues } from '../schemas/addressSchema';
 import { translateMessage } from "../../../i18n/translate-message";
 
 
-export default function AddressForm({ userId, address, onDone }: { userId: string; address?: Address; onDone: () => void }) {
+export default function AddressForm({ userId, address, onDone }: {
+  userId: string;
+  address?: Address;
+  onDone: (createdAddress?: Address) => void;
+}) {
   const t = useTranslations("Profile");
   const { register, handleSubmit, setError, formState: { errors } } = useForm<AddressValues>({
     resolver: zodResolver(addressSchema),
@@ -22,9 +26,10 @@ export default function AddressForm({ userId, address, onDone }: { userId: strin
   const update = useUpdateAddress(setError);
 
   const onSubmit = handleSubmit((values) => {
+    if (create.isPending || update.isPending) return;
     const body = { ...values, userId, countryCode: 'EG' };
-    if (address) update.mutate({ ...body, addressId: address.id }, { onSuccess: onDone });
-    else create.mutate(body, { onSuccess: onDone });
+    if (address) update.mutate({ ...body, addressId: address.id }, { onSuccess: () => onDone() });
+    else create.mutate(body, { onSuccess: (createdAddress) => onDone(createdAddress) });
   });
 
   return (
@@ -36,8 +41,8 @@ export default function AddressForm({ userId, address, onDone }: { userId: strin
       <label className="flex gap-2 text-sm"><input type="checkbox" {...register('isDefault')} /> {t("defaultAddress")}</label>
       {errors.root && <p className="text-sm text-red-500">{translateMessage(errors.root.message ?? '', "Profile", t)}</p>}
       <div className="flex gap-3">
-        <button disabled={create.isPending || update.isPending} className="bg-loly-sky text-white px-6 py-2 rounded-full font-bold disabled:opacity-60">{t("save")}</button>
-        <button type="button" onClick={onDone}>{t("cancel")}</button>
+        <button disabled={create.isPending || update.isPending} aria-busy={create.isPending || update.isPending} className="bg-loly-sky text-white px-6 py-2 rounded-full font-bold disabled:opacity-60">{t("save")}</button>
+        <button type="button" onClick={() => onDone()}>{t("cancel")}</button>
       </div>
     </form>
   );

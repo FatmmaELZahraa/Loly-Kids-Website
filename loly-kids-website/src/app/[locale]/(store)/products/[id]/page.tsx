@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props) {
     : product.descriptionEn?.trim() || product.description || undefined;
   const image = [...product.images].sort((a, b) => a.sortOrder - b.sortOrder)[0];
 
-  return createPageMetadata(locale, 'product', `/clothes/${encodeURIComponent(id)}`, {
+  return createPageMetadata(locale, 'product', `/products/${encodeURIComponent(id)}`, {
     title: name,
     description,
     image: image?.detailUrl?.trim() ? {

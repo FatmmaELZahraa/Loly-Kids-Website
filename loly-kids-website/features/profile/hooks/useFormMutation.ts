@@ -1,18 +1,16 @@
 // hooks/useFormMutation.ts  (shared by all profile forms)
 'use client';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import type { FieldValues, UseFormSetError } from 'react-hook-form';
 import { toast } from 'sonner';
 import { setFormErrors } from '../../../lib/set-form-errors';
 import { profileKeys } from '../utils/profile.keys';
 
-export function useFormMutation<TBody, TValues extends FieldValues>(
-  mutationFn: (body: TBody) => Promise<unknown>,
+export function useFormMutation<TBody, TValues extends FieldValues, TData = unknown>(
+  mutationFn: (body: TBody) => Promise<TData>,
   setError: UseFormSetError<TValues>,
   message: string
 ) {
-  const router = useRouter();
   const queryClient = useQueryClient();
 
   return useMutation({

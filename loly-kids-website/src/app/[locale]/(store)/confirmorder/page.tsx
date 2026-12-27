@@ -19,7 +19,7 @@ export default function ConfirmOrderPage() {
   if (!order) {
     return (
       <p className="p-10 text-center">
-        {t('noRecentOrder')} <Link href="/clothes" className="underline">{t('startShopping')}</Link>
+        {t('noRecentOrder')} <Link href="/products" className="underline">{t('startShopping')}</Link>
       </p>
     );
   }
@@ -37,7 +37,7 @@ export default function ConfirmOrderPage() {
         <p>{t('total', { total: order.payableTotal, currency: t('egp'), shippingNote: t('shippingNotIncluded') })}</p>
         <p>{t('address')}: {address.governorate}, {address.district}, {address.street}</p>
       </div>
-      <Link href="/clothes" className="inline-block bg-loly-pink text-white px-8 py-3 rounded-full font-bold">
+      <Link href="/products" className="inline-block bg-loly-pink text-white px-8 py-3 rounded-full font-bold">
         {t('continueShopping')}
       </Link>
     </main>

@@ -117,7 +117,7 @@ export function GamesSection({ products, error }: { products: ProductsResponse |
     <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
         <div><p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">{t('toysCollection')}</p><h2 className="text-2xl md:text-4xl font-bold text-loly-pink font-serif">{t('games')}</h2></div>
-        <Link href="/clothes" className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">{t('discoverAll')}<FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" /></Link>
+        <Link href="/products" className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">{t('discoverAll')}<FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" /></Link>
       </div>
       {error ? <p role="alert" className="py-10 text-center text-gray-500">{t('productsLoadError')}</p> : products?.items.length ? <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">{products.items.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <p className="py-10 text-center text-gray-500">{t('noProducts')}</p>}
     </section>

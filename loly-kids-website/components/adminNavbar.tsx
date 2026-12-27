@@ -3,11 +3,12 @@
 
 import { useTranslations } from 'next-intl';
 import React, { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import { Link } from '../i18n/navigation';
 import LanguageSwitcher from './LanguageSwitcher';
 import { CurrentUser } from "../features/profile/profile.types";
 import { translateMessage } from "../i18n/translate-message";
+import { useLogout } from '../features/Auth/hooks/useLogOut';
 
 
 
@@ -64,6 +65,7 @@ const adminLinks = [
 export default function AdminNavbar({ admin }: AdminNavbarProps) {
   const t = useTranslations("AdminNavbar");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { mutate, isPending } = useLogout();
 
    console.log("admin",admin.role)
   const visibleLinks = adminLinks.filter((link) =>
@@ -78,7 +80,16 @@ export default function AdminNavbar({ admin }: AdminNavbarProps) {
 
         <div className="flex items-center gap-4">
           <span className="font-bold font-serif">{admin.role}</span>
+         
           <LanguageSwitcher />
+           <button
+          onClick={() => mutate()}
+          disabled={isPending}
+          className="hidden lg:flex items-center gap-2 bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all font-serif"
+        >
+          <LogOut size={15} />
+          {isPending ? t("loggingOut") : t("logout")}
+        </button>
         </div>
       </div>
 

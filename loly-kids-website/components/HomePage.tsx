@@ -33,7 +33,7 @@ export const HomePage=({ arrivals, arrivalsError, games, gamesError }: { arrival
               <p className="text-gray-600 text-sm md:text-lg mb-6 md:mb-8 max-w-lg font-serif  italic">
                 {t("heroDescription")}</p>
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                <Link href="/clothes">
+                <Link href="/products">
                 <button className="w-full sm:w-auto bg-loly-rose text-white px-8 py-3.5 rounded-full font-bold shadow-lg hover:bg-loly-pink transition-all flex items-center justify-center gap-2 group text-sm md:text-base">
                   {t("shopNow")}<FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
                 </button>

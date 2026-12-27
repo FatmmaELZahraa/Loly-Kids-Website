@@ -12,7 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("Products");
   const { id, name, basePrice, minEffectivePrice: min, maxEffectivePrice: max } = product;
   const onSale = max < basePrice;
-  const href = `/clothes/${id}`;
+  const href = `/products/${id}`;
   const addToCart = useAddToCart();
 
 

@@ -15,8 +15,7 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return [
-      { source: "/ar/products", destination: "/ar/clothes" },
-      { source: "/en/products", destination: "/en/clothes" },
+    
       {
         source: "/api/:path*",
         destination: "https://api.lolykids-shop.com/api/:path*",

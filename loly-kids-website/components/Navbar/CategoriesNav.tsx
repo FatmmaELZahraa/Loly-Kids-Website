@@ -22,7 +22,7 @@ export default function CategoriesNav({
               key={category.id}
               className="hover:text-loly-rose cursor-pointer transition-colors font-serif text-[17px] capitalize"
             >
-              <Link href={`/clothes/?categoryId=${category.id}`}>
+              <Link href={`/products/?categoryId=${category.id}`}>
                 {category.name}
               </Link>
             </li>

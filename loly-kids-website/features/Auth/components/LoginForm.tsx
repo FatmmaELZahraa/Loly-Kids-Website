@@ -104,7 +104,7 @@ const LoginForm = () => {
             {isPending ? t("loggingIn") : t("login")}
           </button>
         </form>
-         <GoogleButton />
+         {/* <GoogleButton /> */}
 
         <Link
           href="/signup"
